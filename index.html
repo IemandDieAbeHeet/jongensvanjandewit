@@ -135,7 +135,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   <h2 class="fat big">Afleveringen</h2>
   <ul class="idx" id="eplist">
     <li><a href="#afleveringen" aria-disabled="true" tabindex="-1" style="opacity:.55;pointer-events:none"><span class="n">002</span><span class="t">VOLGENDE WEEK</span><span class="d"></span><span class="v">--:--</span></a></li>
-    <li><a href="#001"><span class="n">001</span><span class="t">NO SIGNATURE</span><span class="d"></span><span class="v">4:30</span></a></li>
+    <li><a href="#nieuw"><span class="n">001</span><span class="t">NO SIGNATURE</span><span class="d"></span><span class="v">4:30</span></a></li>
   </ul>
   <a class="go" href="https://www.youtube.com/@Jongens_van_Jan_de_Witt" target="_blank" rel="noopener">ALLES OP YOUTUBE &#8599;</a>
 </section>
@@ -247,7 +247,7 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
       li.append(a);ul.append(li);
     };
     row(p3(list.length+1),"VOLGENDE WEEK","--:--","#afleveringen",null,true);
-    list.forEach((v,i)=>row(p3(list.length-i),v.title.toUpperCase(),fmt(v.sec),"#"+p3(list.length-i),v.id));
+    list.forEach((v,i)=>row(p3(list.length-i),v.title.toUpperCase(),fmt(v.sec),i===0?"#nieuw":"#"+p3(list.length-i),v.id));
     pickEpisode();
     fitDots();
   };
