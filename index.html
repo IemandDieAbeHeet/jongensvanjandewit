@@ -68,8 +68,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   <div class="title"><h1 class="fat">Jongens<br>van<br>Jan de Witt</h1></div>
   <div class="tick" aria-hidden="true"><span id="ticker">&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;</span></div>
   <ul class="idx">
-    <li><a href="#nieuw"><span class="t">NIEUW</span><span class="d"></span><span class="v">NO SIGNATURE</span></a></li>
-    <li><a href="#afleveringen"><span class="t">AFLEVERINGEN</span><span class="d"></span><span class="v">1</span></a></li>
+    <li><a href="#nieuw"><span class="t">NIEUW</span><span class="d"></span><span class="v" id="idx-new">NO SIGNATURE</span></a></li>
+    <li><a href="#afleveringen"><span class="t">AFLEVERINGEN</span><span class="d"></span><span class="v" id="idx-count">1</span></a></li>
     <li><a href="https://www.youtube.com/@Jongens_van_Jan_de_Witt"><span class="t">YOUTUBE</span><span class="d"></span><span class="v">&#8599;</span></a></li>
   </ul>
 </section>
@@ -105,11 +105,11 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
       </a>
     </div></div>
     <div>
-      <h2 class="fat big">NO SIGNATURE</h2>
+      <h2 class="fat big" id="nw-title">NO SIGNATURE</h2>
       <dl class="meta">
-        <div><dt>LENGTE</dt><dd>4:30</dd></div>
+        <div><dt>LENGTE</dt><dd id="nw-len">4:30</dd></div>
       </dl>
-      <a class="go" href="https://www.youtube.com/watch?v=1JYleUW3CyQ">&#9654; KIJK OP YOUTUBE</a>
+      <a class="go" id="nw-link" href="https://www.youtube.com/watch?v=1JYleUW3CyQ">&#9654; KIJK OP YOUTUBE</a>
     </div>
   </div>
 </section>
@@ -117,7 +117,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 <section class="page" id="afleveringen" hidden>
   <p class="h2">AFLEVERINGEN</p>
   <h2 class="fat big">Afleveringen</h2>
-  <ul class="idx">
+  <ul class="idx" id="eplist">
     <li><a href="#afleveringen" aria-disabled="true" tabindex="-1" style="opacity:.55;pointer-events:none"><span class="n">02</span><span class="t">VOLGENDE WEEK</span><span class="d"></span><span class="v">--:--</span></a></li>
     <li><a href="#nieuw"><span class="n">01</span><span class="t">NO SIGNATURE</span><span class="d"></span><span class="v">4:30</span></a></li>
   </ul>
@@ -174,20 +174,93 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
     if(pg.id!=="nieuw"){const yt=document.getElementById("yt");if(yt&&yt.contentWindow)try{yt.contentWindow.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"https://www.youtube-nocookie.com")}catch(e){}}
     scrollTo(0,0);
   };
-  // mini-player: the channel's uploads playlist, so it always starts with the newest video.
-  // where embedding is blocked (like this preview), fall back to the thumbnail that links to YouTube.
-  {
-    const yt=document.getElementById("yt"), fb=document.getElementById("ytfallback");
-    const UPLOADS="UUP6JDHFLiZKjyvBtHts-pIw";
-    const fallback=()=>{yt.remove();fb.hidden=false};
-    document.addEventListener("securitypolicyviolation",e=>{if(/youtube/.test(e.blockedURI||"")&&document.contains(yt))fallback()});
-    try{yt.src="https://www.youtube-nocookie.com/embed/videoseries?list="+UPLOADS+"&rel=0&modestbranding=1&color=white&enablejsapi=1"}catch(e){fallback()}
-  }
-  addEventListener("hashchange",route);route();
+  // ===== YouTube koppeling =====
+  // Plak hier je YouTube Data API-sleutel (beperkt tot jouw domein). Leeg = de site gebruikt de vaste gegevens hieronder.
+  const API_KEY = "AIzaSyDREzmMQYBT4WjROzZ-AF0HO1mCRgfxEjY";
+  const UPLOADS = "UUP6JDHFLiZKjyvBtHts-pIw";   // alle uploads van @Jongens_van_Jan_de_Witt
+  const SHORTS_MAX = 60;                        // video's van 60 seconden of korter tellen als Shorts en worden overgeslagen
+  const CACHE_MIN = 30;                         // zo lang (minuten) onthoudt een bezoeker de lijst, scheelt laadtijd en quotum
 
-  // ticker always names the video on the "Nieuw" page
-  {const t=document.querySelector("#nieuw h2").textContent.trim().toUpperCase();
-   document.getElementById("ticker").textContent=Array(6).fill("\u00a0NIEUW OP JVJDW: "+t+" \u25a0").join("")}
+  const $=id=>document.getElementById(id);
+  const yt=$("yt"), fb=$("ytfallback");
+  let embedBlocked=false, episodes=null;
+  document.addEventListener("securitypolicyviolation",e=>{
+    if(/youtube/.test(e.blockedURI||"")&&!embedBlocked){embedBlocked=true;yt.removeAttribute("src");yt.hidden=true;fb.hidden=false}
+  });
+  const embed=src=>{if(!embedBlocked)yt.src=src};
+  const fmt=sec=>{const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return (h?h+":"+p2(m):m)+":"+p2(s)};
+  const isoSec=d=>{const m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(d||"")||[];return (+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0)};
+  const setTicker=t=>{$("ticker").textContent=Array(6).fill("\u00a0NIEUW OP JVJDW: "+t.toUpperCase()+" \u25a0").join("")};
+
+  // show one video on "Nieuw": title, length, links, player
+  const show=v=>{
+    $("nw-title").textContent=v.title;
+    $("nw-len").textContent=fmt(v.sec);
+    $("nw-link").href="https://www.youtube.com/watch?v="+v.id;
+    fb.href="https://www.youtube.com/watch?v="+v.id;
+    fb.querySelector("img").src="https://i.ytimg.com/vi/"+v.id+"/maxresdefault.jpg";
+    fb.querySelector(".ctr").textContent="SP "+Math.floor(v.sec/3600)+":"+p2(Math.floor(v.sec%3600/60))+":"+p2(v.sec%60);
+    embed("https://www.youtube-nocookie.com/embed/"+v.id+"?rel=0&modestbranding=1&color=white&enablejsapi=1&playsinline=1");
+  };
+
+  // everything that depends on the list of episodes
+  const render=list=>{
+    episodes=list;
+    const latest=list[0];
+    $("idx-new").textContent=latest.title.toUpperCase();
+    $("idx-count").textContent=list.length;
+    setTicker(latest.title);
+    const ul=$("eplist");
+    ul.textContent="";
+    const row=(n,t,v,href,id,dim)=>{
+      const li=document.createElement("li"), a=document.createElement("a");
+      a.href=href; if(id)a.dataset.id=id;
+      if(dim){a.setAttribute("aria-disabled","true");a.tabIndex=-1;a.style.cssText="opacity:.55;pointer-events:none"}
+      for(const [c,txt] of [["n",n],["t",t],["d",""],["v",v]]){const sp=document.createElement("span");sp.className=c;sp.textContent=txt;a.append(sp)}
+      li.append(a);ul.append(li);
+    };
+    row(p2(list.length+1),"VOLGENDE WEEK","--:--","#afleveringen",null,true);
+    list.forEach((v,i)=>row(p2(list.length-i),v.title.toUpperCase(),fmt(v.sec),"#nieuw",v.id));
+    show(latest);
+  };
+  // clicking an episode plays it on "Nieuw"
+  $("eplist").addEventListener("click",e=>{const a=e.target.closest("a[data-id]");if(a&&episodes){const v=episodes.find(x=>x.id===a.dataset.id);if(v)show(v)}});
+
+  const api=async(path,params)=>{
+    const u=new URL("https://www.googleapis.com/youtube/v3/"+path);
+    for(const [k,v] of Object.entries({...params,key:API_KEY}))u.searchParams.set(k,v);
+    const r=await fetch(u.href);
+    if(!r.ok)throw new Error("YouTube API "+r.status);
+    return r.json();
+  };
+  const loadEpisodes=async()=>{
+    try{const c=JSON.parse(localStorage.getItem("jvjdw-yt")||"null");if(c&&Date.now()-c.t<CACHE_MIN*60000&&c.list.length)return c.list}catch(e){}
+    let ids=[],page="";
+    do{
+      const d=await api("playlistItems",{part:"contentDetails",playlistId:UPLOADS,maxResults:50,...(page?{pageToken:page}:{})});
+      ids.push(...d.items.map(i=>i.contentDetails.videoId));page=d.nextPageToken||"";
+    }while(page&&ids.length<500);
+    let list=[];
+    for(let i=0;i<ids.length;i+=50){
+      const d=await api("videos",{part:"snippet,contentDetails,status",id:ids.slice(i,i+50).join(",")});
+      for(const v of d.items){
+        if(v.status.privacyStatus!=="public")continue;
+        const sec=isoSec(v.contentDetails.duration);
+        if(sec<=SHORTS_MAX)continue;
+        list.push({id:v.id,title:v.snippet.title,sec,at:v.snippet.publishedAt});
+      }
+    }
+    list.sort((a,b)=>b.at.localeCompare(a.at));
+    try{localStorage.setItem("jvjdw-yt",JSON.stringify({t:Date.now(),list}))}catch(e){}
+    return list;
+  };
+
+  // start: fixed data and the uploads playlist; with a key the live data takes over
+  setTicker($("nw-title").textContent.trim());
+  embed("https://www.youtube-nocookie.com/embed/videoseries?list="+UPLOADS+"&rel=0&modestbranding=1&color=white&enablejsapi=1");
+  if(API_KEY)loadEpisodes().then(list=>{if(list.length)render(list)}).catch(e=>console.warn("YouTube koppeling:",e.message));
+
+  addEventListener("hashchange",route);route();
 
 
   // the title runs on a beat clock: every beat it flips and jumps to a random colour (never the same twice).
