@@ -111,7 +111,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 @media(max-width:760px){.vid{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start}.vbox{container-type:normal;height:auto}.screen{width:100%}}
 </style>
 <section class="page" id="nieuw" hidden>
-  <p class="h2">NIEUW</p>
+  <p class="h2" id="nw-label">NIEUW &middot; 001</p>
   <div class="vid">
     <div class="vbox"><div class="screen" id="player">
       <iframe id="yt" title="Nieuwste aflevering van Jongens van Jan de Witt" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
@@ -134,8 +134,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   <p class="h2">AFLEVERINGEN</p>
   <h2 class="fat big">Afleveringen</h2>
   <ul class="idx" id="eplist">
-    <li><a href="#afleveringen" aria-disabled="true" tabindex="-1" style="opacity:.55;pointer-events:none"><span class="n">02</span><span class="t">VOLGENDE WEEK</span><span class="d"></span><span class="v">--:--</span></a></li>
-    <li><a href="#nieuw"><span class="n">01</span><span class="t">NO SIGNATURE</span><span class="d"></span><span class="v">4:30</span></a></li>
+    <li><a href="#afleveringen" aria-disabled="true" tabindex="-1" style="opacity:.55;pointer-events:none"><span class="n">002</span><span class="t">VOLGENDE WEEK</span><span class="d"></span><span class="v">--:--</span></a></li>
+    <li><a href="#001"><span class="n">001</span><span class="t">NO SIGNATURE</span><span class="d"></span><span class="v">4:30</span></a></li>
   </ul>
   <a class="go" href="https://www.youtube.com/@Jongens_van_Jan_de_Witt" target="_blank" rel="noopener">ALLES OP YOUTUBE &#8599;</a>
 </section>
@@ -184,10 +184,12 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
 
   const route=()=>{
     const id=location.hash.slice(1);
-    const pg=pages.find(p=>p.id===id)||pages[0];
+    const ep=/^\d{3}$/.test(id);
+    const pg=ep?pages.find(p=>p.id==="nieuw"):(pages.find(p=>p.id===id)||pages[0]);
     pages.forEach(p=>p.hidden=p!==pg);
     // leaving "Nieuw" pauses the mini-player
     if(pg.id!=="nieuw"){const yt=document.getElementById("yt");if(yt&&yt.contentWindow)try{yt.contentWindow.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"https://www.youtube-nocookie.com")}catch(e){}}
+    if(pg.id==="nieuw"&&window.jvEpisode)window.jvEpisode(ep?id:null);
     if(pg.id==="nieuw"&&window.jvApplyEmbed)window.jvApplyEmbed();
     scrollTo(0,0);
   };
@@ -200,7 +202,8 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
 
   const $=id=>document.getElementById(id);
   const yt=$("yt"), fb=$("ytfallback");
-  let embedBlocked=false, episodes=null;
+  let embedBlocked=false, episodes=[{id:"1JYleUW3CyQ",title:"NO SIGNATURE",sec:270}];
+  const p3=n=>String(n).padStart(3,"0");
   document.addEventListener("securitypolicyviolation",e=>{
     if(/youtube/.test(e.blockedURI||"")&&!embedBlocked){embedBlocked=true;yt.removeAttribute("src");yt.hidden=true;fb.hidden=false}
   });
@@ -214,7 +217,10 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
   const setTicker=t=>{$("ticker").textContent=Array(6).fill("\u00a0NIEUW OP JVJDW: "+t.toUpperCase()+" \u25a0").join("")};
 
   // show one video on "Nieuw": title, length, links, player
-  const show=v=>{
+  const show=(v,asEpisode)=>{
+    const nr=p3(episodes.length-episodes.indexOf(v));
+    $("nw-label").textContent=asEpisode?"AFLEVERING "+nr:"NIEUW \u00b7 "+nr;
+    document.title=asEpisode?nr+" "+v.title+" \u2013 Jongens van Jan de Witt":"Jongens van Jan de Witt";
     $("nw-title").textContent=v.title;
     $("nw-len").textContent=fmt(v.sec);
     $("nw-link").href="https://www.youtube.com/watch?v="+v.id;
@@ -226,7 +232,7 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
 
   // everything that depends on the list of episodes
   const render=list=>{
-    episodes=list;
+    episodes=list;listFinal=true;
     const latest=list[0];
     $("idx-new").textContent=latest.title.toUpperCase();
     $("idx-count").textContent=list.length;
@@ -240,13 +246,20 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
       for(const [c,txt] of [["n",n],["t",t],["d",""],["v",v]]){const sp=document.createElement("span");sp.className=c;sp.textContent=txt;a.append(sp)}
       li.append(a);ul.append(li);
     };
-    row(p2(list.length+1),"VOLGENDE WEEK","--:--","#afleveringen",null,true);
-    list.forEach((v,i)=>row(p2(list.length-i),v.title.toUpperCase(),fmt(v.sec),"#nieuw",v.id));
-    show(latest);
+    row(p3(list.length+1),"VOLGENDE WEEK","--:--","#afleveringen",null,true);
+    list.forEach((v,i)=>row(p3(list.length-i),v.title.toUpperCase(),fmt(v.sec),"#"+p3(list.length-i),v.id));
+    pickEpisode();
     fitDots();
   };
   // clicking an episode plays it on "Nieuw"
-  $("eplist").addEventListener("click",e=>{const a=e.target.closest("a[data-id]");if(a&&episodes){const v=episodes.find(x=>x.id===a.dataset.id);if(v)show(v)}});
+  // #001, #002 … tonen die aflevering; #nieuw toont de nieuwste
+  let listFinal=!API_KEY;
+  const pickEpisode=()=>{
+    const h=location.hash.slice(1);
+    if(/^\d{3}$/.test(h)){const i=episodes.length-parseInt(h,10);if(i>=0&&i<episodes.length)return show(episodes[i],true);if(listFinal){location.replace("#afleveringen");return}}
+    show(episodes[0],false);
+  };
+  window.jvEpisode=pickEpisode;
 
   const api=async(path,params)=>{
     const u=new URL("https://www.googleapis.com/youtube/v3/"+path);
@@ -279,7 +292,7 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
 
   // start: fixed data and the uploads playlist; with a key the live data takes over
   setTicker($("nw-title").textContent.trim());
-  embed("https://www.youtube-nocookie.com/embed/videoseries?list="+UPLOADS+"&rel=0&modestbranding=1&color=white&enablejsapi=1");
+  pickEpisode();
   if(API_KEY)loadEpisodes().then(list=>{if(list.length)render(list)}).catch(e=>console.warn("YouTube koppeling:",e.message));
 
 
