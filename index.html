@@ -38,10 +38,12 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   <span id="clock">&nbsp;</span>
 </header>
 
-<main style="flex:1;min-height:0;display:flex;flex-direction:column">
+<main style="flex:1;min-height:0;display:flex;flex-direction:column;position:relative">
 
 <style>
 .page[hidden]{display:none}
+/* Nieuw blijft onzichtbaar op ware grootte staan, zodat de speler al laadt én weet hoe groot hij is */
+#nieuw[hidden]{display:flex;position:absolute;inset:0;visibility:hidden;pointer-events:none}
 .page{flex:1;min-height:0;display:flex;flex-direction:column}
 .title{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;background:var(--b);color:var(--w);text-align:center;padding:8px 12px;border:2px solid var(--w)}
 .title[data-c=w]{background:var(--w);color:var(--k)}
@@ -187,9 +189,9 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
   document.addEventListener("securitypolicyviolation",e=>{
     if(/youtube/.test(e.blockedURI||"")&&!embedBlocked){embedBlocked=true;yt.removeAttribute("src");yt.hidden=true;fb.hidden=false}
   });
-  // de speler laadt pas als Nieuw zichtbaar is: verborgen geladen kiest YouTube een korrelige cover
+  // speler laadt meteen op de achtergrond (Nieuw staat onzichtbaar op ware grootte)
   let pendingSrc="";
-  const applyEmbed=()=>{if(pendingSrc&&!embedBlocked&&!document.getElementById("nieuw").hidden&&yt.src!==pendingSrc)yt.src=pendingSrc};
+  const applyEmbed=()=>{if(pendingSrc&&!embedBlocked&&yt.src!==pendingSrc)yt.src=pendingSrc};
   window.jvApplyEmbed=applyEmbed;
   const embed=src=>{pendingSrc=src;applyEmbed()};
   const fmt=sec=>{const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return (h?h+":"+p2(m):m)+":"+p2(s)};
