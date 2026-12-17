@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jongens van Jan de Witt</title>
+<meta name="claude:search" content="Website voor de online-videoserie Jongens van Jan de Witt, vormgegeven als teletekst op het blauwe scherm van een oude videorecorder. Bezoekers bladeren met gekleurde toetsen naar de nieuwste aflevering in een ingebouwde speler, het overzicht van afleveringen en het YouTube-kanaal. Vette ronde Helvetica-titel die spiegelt en pixelachtige teletekstletters.">
+<link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://www.google.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="preconnect" href="https://www.youtube.com">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--b:#0000aa;--k:#000;--w:#fff;--y:#ffff55;--c:#55ffff;--r:#ff5555;--g:#55ff55}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--k);color:var(--w);font:clamp(14px,min(2.3vw,3.4vh),30px)/1.15 VT323,"Courier New",monospace;overflow:hidden;-webkit-font-smoothing:none}
+a{color:inherit;text-decoration:none}
+.fat{font-family:Arial,Helvetica,sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1;margin:0;text-shadow:0.0500em 0.0000em,0.0496em 0.0065em,0.0483em 0.0129em,0.0462em 0.0191em,0.0433em 0.0250em,0.0397em 0.0304em,0.0354em 0.0354em,0.0304em 0.0397em,0.0250em 0.0433em,0.0191em 0.0462em,0.0129em 0.0483em,0.0065em 0.0496em,0.0000em 0.0500em,-0.0065em 0.0496em,-0.0129em 0.0483em,-0.0191em 0.0462em,-0.0250em 0.0433em,-0.0304em 0.0397em,-0.0354em 0.0354em,-0.0397em 0.0304em,-0.0433em 0.0250em,-0.0462em 0.0191em,-0.0483em 0.0129em,-0.0496em 0.0065em,-0.0500em 0.0000em,-0.0496em -0.0065em,-0.0483em -0.0129em,-0.0462em -0.0191em,-0.0433em -0.0250em,-0.0397em -0.0304em,-0.0354em -0.0354em,-0.0304em -0.0397em,-0.0250em -0.0433em,-0.0191em -0.0462em,-0.0129em -0.0483em,-0.0065em -0.0496em,-0.0000em -0.0500em,0.0065em -0.0496em,0.0129em -0.0483em,0.0191em -0.0462em,0.0250em -0.0433em,0.0304em -0.0397em,0.0354em -0.0354em,0.0397em -0.0304em,0.0433em -0.0250em,0.0462em -0.0191em,0.0483em -0.0129em,0.0496em -0.0065em,0.0250em 0.0000em,0.0241em 0.0065em,0.0217em 0.0125em,0.0177em 0.0177em,0.0125em 0.0217em,0.0065em 0.0241em,0.0000em 0.0250em,-0.0065em 0.0241em,-0.0125em 0.0217em,-0.0177em 0.0177em,-0.0217em 0.0125em,-0.0241em 0.0065em,-0.0250em 0.0000em,-0.0241em -0.0065em,-0.0217em -0.0125em,-0.0177em -0.0177em,-0.0125em -0.0217em,-0.0065em -0.0241em,-0.0000em -0.0250em,0.0065em -0.0241em,0.0125em -0.0217em,0.0177em -0.0177em,0.0217em -0.0125em,0.0241em -0.0065em}
+.tv{position:relative;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:clamp(10px,min(2.4vw,3vh),28px) max(16px,4vw)}
+.row{display:flex;justify-content:space-between;gap:1ch;flex-wrap:wrap}
+.inv{background:var(--w);color:var(--b);padding:0 .3ch}
+a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="tv">
+
+<style>
+.head{align-items:center;margin-bottom:clamp(10px,1.6vw,20px)}
+.head .l{display:flex;align-items:center;gap:1.2ch}
+.flogo.flip{transform:scaleX(-1)}
+#clock{color:var(--y)}
+</style>
+<header class="row head">
+  <div class="l">
+    <span>JVJDW</span>
+  </div>
+  <span id="clock">&nbsp;</span>
+</header>
+
+<main style="flex:1;min-height:0;display:flex;flex-direction:column">
+
+<style>
+.page[hidden]{display:none}
+.page{flex:1;min-height:0;display:flex;flex-direction:column}
+.title{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;background:var(--b);color:var(--w);text-align:center;padding:8px 12px;border:2px solid var(--w)}
+.title[data-c=w]{background:var(--w);color:var(--k)}
+.title[data-c=k]{background:var(--k);color:var(--w)}
+.title[data-c=r]{background:var(--r);color:var(--w)}
+.title[data-c=g]{background:var(--g);color:var(--w)}
+.title[data-c=y]{background:var(--y);color:var(--w)}
+.title[data-c=c]{background:var(--c);color:var(--w)}
+.title h1{font-size:clamp(28px,min(12vw,11vh),148px);display:inline-block}
+.title.m h1{transform:scaleX(-1)}
+.tick{flex:none;overflow:hidden;white-space:nowrap;background:var(--y);color:var(--k);margin:min(14px,1.6vh) 0}
+.tick span{display:inline-block;animation:mq 22s linear infinite}
+@keyframes mq{to{transform:translateX(-50%)}}
+.idx{list-style:none;margin:8px 0 0;padding:0}
+.idx a{display:flex;gap:1ch;padding:min(4px,.5vh) 0}
+.idx a:hover .t,.idx a:focus-visible .t{background:var(--w);color:var(--b)}
+.idx .n{color:var(--y);flex:none;width:3ch}
+.idx .t{flex:none}
+.idx .d{flex:1;overflow:hidden;white-space:nowrap;color:var(--c)}
+.idx .d::before{content:"................................................................................................................"}
+.idx .v{flex:none;color:var(--w)}
+</style>
+<section class="page" id="home">
+  <div class="title"><h1 class="fat">Jongens<br>van<br>Jan de Witt</h1></div>
+  <div class="tick" aria-hidden="true"><span id="ticker">&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;</span></div>
+  <ul class="idx">
+    <li><a href="#nieuw"><span class="t">NIEUW</span><span class="d"></span><span class="v">NO SIGNATURE</span></a></li>
+    <li><a href="#afleveringen"><span class="t">AFLEVERINGEN</span><span class="d"></span><span class="v">1</span></a></li>
+    <li><a href="https://www.youtube.com/@Jongens_van_Jan_de_Witt"><span class="t">YOUTUBE</span><span class="d"></span><span class="v">&#8599;</span></a></li>
+  </ul>
+</section>
+
+<style>
+.h2{color:var(--y);margin:0 0 12px;font-size:1em;font-weight:400}
+.big{font-size:clamp(26px,min(5.2vw,8vh),76px);margin:0 0 min(18px,2vh);overflow-wrap:anywhere}
+.vid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:clamp(12px,3vw,40px);align-items:start}
+.vbox{container-type:size;height:100%;min-height:0}
+.screen{position:relative;display:block;aspect-ratio:16/9;width:min(100cqw,100cqh * 16 / 9);border:2px solid var(--w);background:var(--k);overflow:hidden}
+.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.screen .fallback{position:absolute;inset:0;display:block}
+.screen .fallback[hidden]{display:none}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05)}
+.screen .osd{position:absolute;left:3%;top:4%;color:var(--w);text-shadow:2px 2px 0 var(--k);font-size:clamp(22px,2.6vw,34px)}
+.screen .ctr{position:absolute;right:3%;bottom:4%;color:var(--w);text-shadow:2px 2px 0 var(--k);font-size:clamp(22px,2.6vw,34px)}
+.screen .fallback:hover .osd{color:var(--y)}
+.meta{margin:0}
+.meta div{display:flex;justify-content:space-between;gap:1ch;border-bottom:2px dotted var(--c);padding:6px 0}
+.meta dt{color:var(--c)}.meta dd{margin:0}
+.go{display:inline-block;margin-top:18px;background:var(--w);color:var(--b);padding:4px 1ch}
+.go:hover{background:var(--y);color:var(--k)}
+@media(max-width:760px){.vid{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start}.vbox{container-type:normal;height:auto}.screen{width:100%}}
+</style>
+<section class="page" id="nieuw" hidden>
+  <p class="h2">NIEUW</p>
+  <div class="vid">
+    <div class="vbox"><div class="screen" id="player">
+      <iframe id="yt" title="Nieuwste aflevering van Jongens van Jan de Witt" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <a class="fallback" id="ytfallback" href="https://www.youtube.com/watch?v=1JYleUW3CyQ" aria-label="Bekijk NO SIGNATURE op YouTube" hidden>
+        <img src="no-signature.jpg" alt="Drummer met capuchon achter een Sonor-drumstel in een houten studio">
+        <span class="osd">PLAY &#9654;</span><span class="ctr">SP 0:04:30</span>
+      </a>
+    </div></div>
+    <div>
+      <h2 class="fat big">NO SIGNATURE</h2>
+      <dl class="meta">
+        <div><dt>LENGTE</dt><dd>4:30</dd></div>
+      </dl>
+      <a class="go" href="https://www.youtube.com/watch?v=1JYleUW3CyQ">&#9654; KIJK OP YOUTUBE</a>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="afleveringen" hidden>
+  <p class="h2">AFLEVERINGEN</p>
+  <h2 class="fat big">Afleveringen</h2>
+  <ul class="idx">
+    <li><a href="#afleveringen" aria-disabled="true" tabindex="-1" style="opacity:.55;pointer-events:none"><span class="n">02</span><span class="t">VOLGENDE WEEK</span><span class="d"></span><span class="v">--:--</span></a></li>
+    <li><a href="#nieuw"><span class="n">01</span><span class="t">NO SIGNATURE</span><span class="d"></span><span class="v">4:30</span></a></li>
+  </ul>
+  <a class="go" href="https://www.youtube.com/@Jongens_van_Jan_de_Witt">ALLES OP YOUTUBE &#8599;</a>
+</section>
+
+
+</main>
+
+<style>
+footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
+.flogo{font-size:clamp(16px,min(3vw,4.2vh),40px);display:inline-block;cursor:pointer;user-select:none;text-align:center}
+.foot{align-items:end;margin-bottom:14px}
+.foot small{font-size:.8em;color:var(--c)}
+.bpmbox{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+#bpm{display:none}
+#bpm.hit,#bpm.hit input{background:var(--y);color:var(--k)}
+#bpmval{font:inherit;color:inherit;background:none;border:0;border-bottom:2px dotted var(--y);width:4.2ch;text-align:right;padding:0;min-height:36px}
+#bpmval:focus{outline:none;background:var(--w);color:var(--b);border-bottom-color:var(--w)}
+.fast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.fast a{display:flex;align-items:center;justify-content:center;min-height:clamp(32px,6vh,44px);color:var(--k);text-align:center;padding:2px 6px}
+.fast a:nth-child(1){background:var(--r)}.fast a:nth-child(2){background:var(--g)}.fast a:nth-child(3){background:var(--y)}.fast a:nth-child(4){background:var(--c)}
+.fast a:hover{outline:2px solid var(--w);outline-offset:-4px}
+@media(max-width:560px){.fast{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<footer>
+  <div class="row foot">
+    <div class="fat flogo" id="flogo" role="button" tabindex="0" aria-label="Tik het tempo van de titel" title="Tik het tempo">Jongens<br>van<br>Jan de Witt</div>
+    <div class="bpmbox"><label class="bpmin" id="bpm"><input id="bpmval" type="text" inputmode="numeric" value="75" maxlength="4" aria-label="Tempo in BPM (1 tot 5000)"> BPM</label><small>&copy; 2026 JONGENS VAN JAN DE WITT</small></div>
+  </div>
+  <nav class="fast" aria-label="Snelkeuze">
+    <a href="#home">INDEX</a>
+    <a href="#nieuw">NIEUW</a>
+    <a href="#afleveringen">AFLEVERINGEN</a>
+    <a href="https://www.youtube.com/@Jongens_van_Jan_de_Witt">YOUTUBE &#8599;</a>
+  </nav>
+</footer>
+
+</div>
+<script>
+{
+  const pages=[...document.querySelectorAll(".page")];
+  const dag=["zo","ma","di","wo","do","vr","za"], mnd=["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"];
+  const p2=n=>String(n).padStart(2,"0");
+  const clock=document.getElementById("clock");
+  const tick=()=>{const d=new Date();clock.textContent=`${dag[d.getDay()]} ${p2(d.getDate())} ${mnd[d.getMonth()]} ${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`};
+  tick();setInterval(tick,1000);
+
+  const route=()=>{
+    const id=location.hash.slice(1);
+    const pg=pages.find(p=>p.id===id)||pages[0];
+    pages.forEach(p=>p.hidden=p!==pg);
+    // leaving "Nieuw" pauses the mini-player
+    if(pg.id!=="nieuw"){const yt=document.getElementById("yt");if(yt&&yt.contentWindow)try{yt.contentWindow.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"https://www.youtube-nocookie.com")}catch(e){}}
+    scrollTo(0,0);
+  };
+  // mini-player: the channel's uploads playlist, so it always starts with the newest video.
+  // where embedding is blocked (like this preview), fall back to the thumbnail that links to YouTube.
+  {
+    const yt=document.getElementById("yt"), fb=document.getElementById("ytfallback");
+    const UPLOADS="UUP6JDHFLiZKjyvBtHts-pIw";
+    const fallback=()=>{yt.remove();fb.hidden=false};
+    document.addEventListener("securitypolicyviolation",e=>{if(/youtube/.test(e.blockedURI||"")&&document.contains(yt))fallback()});
+    try{yt.src="https://www.youtube-nocookie.com/embed/videoseries?list="+UPLOADS+"&rel=0&modestbranding=1&color=white&enablejsapi=1"}catch(e){fallback()}
+  }
+  addEventListener("hashchange",route);route();
+
+  // ticker always names the video on the "Nieuw" page
+  {const t=document.querySelector("#nieuw h2").textContent.trim().toUpperCase();
+   document.getElementById("ticker").textContent=Array(6).fill("\u00a0NIEUW OP JVJDW: "+t+" \u25a0").join("")}
+
+
+  // the title runs on a beat clock: every beat it flips and jumps to a random colour (never the same twice).
+  // tapping the footer logo moves it one beat forward immediately and sets the tempo.
+  const fl=document.getElementById("flogo"), title=document.querySelector(".title"), bpmEl=document.getElementById("bpm"), bpmIn=document.getElementById("bpmval");
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let beat=800, step=0, next=performance.now()+beat, taps=[];
+  const COLS=["b","w","k","r","g","y","c"];
+  let col="b";
+  const apply=()=>{if(step){let n;do{n=COLS[Math.floor(Math.random()*COLS.length)]}while(n===col);col=n}title.dataset.c=col;
+    // on the four bright colours the letters get one of the other three bright colours
+    if("rgyc".includes(col)){const o=["r","g","y","c"].filter(c=>c!==col);title.style.color="var(--"+o[Math.floor(Math.random()*o.length)]+")"}else{title.style.color=""}
+    title.classList.toggle("m",step%2===0)};
+  apply();
+  const loop=now=>{
+    if(now>=next){const n=Math.floor((now-next)/beat)+1;step+=n;next+=n*beat;apply()}
+    requestAnimationFrame(loop);
+  };
+  if(!reduce)requestAnimationFrame(loop);
+  const tap=()=>{
+    const now=performance.now();
+    fl.classList.toggle("flip");
+    bpmEl.classList.add("hit");setTimeout(()=>bpmEl.classList.remove("hit"),60);
+    taps.push(now);
+    if(taps.length>=2){
+      const last=now-taps[taps.length-2];
+      const ivs=taps.slice(-5).map((t,i,a)=>i?t-a[i-1]:0).slice(1);
+      const avg=ivs.reduce((a,b)=>a+b,0)/ivs.length;
+      // follow a tempo change at once; only smooth when you're holding steady
+      const iv=Math.abs(last-avg)/avg>0.2?(taps=taps.slice(-2),last):avg;
+      const bpm=Math.max(1,Math.min(5000,60000/iv));
+      beat=60000/bpm;bpmIn.value=Math.round(bpm);
+    }
+    step++;apply();next=now+beat;   // react on the tap itself, then keep going from here
+  };
+  // type a tempo: Enter (or leaving the field) applies it, Esc puts the old one back
+  const applyTyped=()=>{
+    const v=parseInt(bpmIn.value.replace(/\D/g,""),10);
+    if(!v){bpmIn.value=Math.round(60000/beat);return}
+    const bpm=Math.max(1,Math.min(5000,v));
+    beat=60000/bpm;bpmIn.value=bpm;taps=[];
+    step++;apply();next=performance.now()+beat;
+  };
+  bpmIn.addEventListener("input",()=>{bpmIn.value=bpmIn.value.replace(/\D/g,"").slice(0,4)});
+  bpmIn.addEventListener("keydown",e=>{
+    if(e.key==="Enter"){e.preventDefault();applyTyped();bpmIn.blur()}
+    if(e.key==="Escape"){bpmIn.value=Math.round(60000/beat);bpmIn.blur()}
+  });
+  bpmIn.addEventListener("change",applyTyped);
+  bpmIn.addEventListener("focus",()=>bpmIn.select());
+  fl.addEventListener("pointerdown",e=>{e.preventDefault();tap()});
+  fl.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();if(!e.repeat)tap()}});
+}
+</script>
+</body>
+</html>
