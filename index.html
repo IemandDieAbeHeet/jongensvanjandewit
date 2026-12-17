@@ -39,6 +39,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 </head>
 <body>
 <div class="tv">
+<div class="osdnum" id="osdnum" aria-live="polite" hidden></div>
 
 <style>
 .head{align-items:center;margin-bottom:clamp(10px,1.6vw,20px)}
@@ -57,6 +58,10 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 
 <style>
 .page[hidden]{display:none}
+/* paginanummer intikken, zoals op tv */
+.osdnum{position:fixed;top:clamp(56px,11vh,120px);right:max(28px,6vw);z-index:50;font:clamp(56px,10vw,128px)/1 VT323,"Courier New",monospace;color:var(--g);letter-spacing:.08em;text-shadow:.06em .06em 0 var(--k),-.03em -.03em 0 var(--k);pointer-events:none}
+.osdnum[hidden]{display:none}
+.osdnum.bad{color:var(--r)}
 /* Nieuw blijft onzichtbaar op ware grootte staan, zodat de speler al laadt én weet hoe groot hij is */
 #nieuw[hidden]{display:flex;position:absolute;inset:0;visibility:hidden;pointer-events:none}
 .page{flex:1;min-height:0;display:flex;flex-direction:column}
@@ -260,6 +265,31 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
     show(episodes[0],false);
   };
   window.jvEpisode=pickEpisode;
+
+  // ===== afleveringnummer intikken (zoals een tv-zender) =====
+  {
+    const osd=$("osdnum"); let buf="", tGo=0, tHide=0;
+    const paint=()=>{osd.classList.remove("bad");osd.textContent=(buf+"---").slice(0,3);osd.hidden=false};
+    const hideLater=ms=>{clearTimeout(tHide);tHide=setTimeout(()=>{osd.hidden=true},ms)};
+    const go=()=>{
+      clearTimeout(tGo); if(!buf)return;
+      const n=parseInt(buf,10); buf="";
+      osd.textContent=p3(n);
+      if(n>=1&&n<=episodes.length){location.hash=n===episodes.length?"nieuw":p3(n);hideLater(1200)}
+      else{osd.classList.add("bad");hideLater(1500)}
+    };
+    addEventListener("keydown",e=>{
+      if(e.ctrlKey||e.metaKey||e.altKey)return;
+      const el=document.activeElement; if(el&&(el.tagName==="INPUT"||el.tagName==="TEXTAREA"||el.isContentEditable))return;
+      if(/^[0-9]$/.test(e.key)){
+        e.preventDefault(); clearTimeout(tHide);
+        buf+=e.key; paint();
+        clearTimeout(tGo);
+        if(buf.length>=3)setTimeout(go,350); else tGo=setTimeout(go,2000);
+      }else if(e.key==="Backspace"&&buf){e.preventDefault();buf=buf.slice(0,-1);clearTimeout(tGo);if(buf){paint();tGo=setTimeout(go,2000)}else osd.hidden=true}
+      else if(e.key==="Escape"&&buf){buf="";clearTimeout(tGo);osd.hidden=true}
+    });
+  }
 
   const api=async(path,params)=>{
     const u=new URL("https://www.googleapis.com/youtube/v3/"+path);
