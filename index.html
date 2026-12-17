@@ -60,8 +60,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .idx a:hover .t,.idx a:focus-visible .t{background:var(--w);color:var(--b)}
 .idx .n{color:var(--y);flex:none;width:3ch}
 .idx .t{flex:none}
-.idx .d{flex:1;overflow:hidden;white-space:nowrap;color:var(--c);direction:rtl;text-align:right}
-.idx .d::before{content:"................................................................................................................"}
+.idx .d{flex:1;min-width:0;overflow:hidden;white-space:nowrap;color:var(--c)}
 .idx .v{flex:none;color:var(--w)}
 </style>
 <section class="page" id="home">
@@ -222,6 +221,7 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
     row(p2(list.length+1),"VOLGENDE WEEK","--:--","#afleveringen",null,true);
     list.forEach((v,i)=>row(p2(list.length-i),v.title.toUpperCase(),fmt(v.sec),"#nieuw",v.id));
     show(latest);
+    fitDots();
   };
   // clicking an episode plays it on "Nieuw"
   $("eplist").addEventListener("click",e=>{const a=e.target.closest("a[data-id]");if(a&&episodes){const v=episodes.find(x=>x.id===a.dataset.id);if(v)show(v)}});
@@ -260,7 +260,22 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
   embed("https://www.youtube-nocookie.com/embed/videoseries?list="+UPLOADS+"&rel=0&modestbranding=1&color=white&enablejsapi=1");
   if(API_KEY)loadEpisodes().then(list=>{if(list.length)render(list)}).catch(e=>console.warn("YouTube koppeling:",e.message));
 
-  addEventListener("hashchange",route);route();
+
+  // ===== puntjes: precies passend, aan beide kanten aansluitend =====
+  const fitDots=()=>{
+    for(const d of document.querySelectorAll(".idx .d")){
+      const W=d.clientWidth; if(!W)continue;
+      d.style.letterSpacing="0";d.textContent=".".repeat(50);
+      const rg=document.createRange();rg.selectNodeContents(d);
+      const cw=rg.getBoundingClientRect().width/50, n=Math.max(1,Math.floor(W/cw));
+      const sp=n>1?(W-n*cw)/(n-1):0;
+      d.textContent=".".repeat(n-1);d.style.letterSpacing=sp+"px";
+      const last=document.createElement("span");last.textContent=".";last.style.letterSpacing="0";d.append(last);
+    }
+  };
+  addEventListener("resize",fitDots);
+  document.fonts&&document.fonts.ready.then(fitDots);
+  addEventListener("hashchange",()=>{route();fitDots()});route();fitDots();
 
 
   // the title runs on a beat clock: every beat it flips and jumps to a random colour (never the same twice).
