@@ -72,7 +72,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .title[data-c=g]{background:var(--g);color:var(--w)}
 .title[data-c=y]{background:var(--y);color:var(--w)}
 .title[data-c=c]{background:var(--c);color:var(--w)}
-.title h1{font-size:clamp(28px,min(12vw,11vh),148px);display:inline-block}
+.title{container-type:size}
+.title h1{font-size:clamp(16px,min(12vw,11vh,14cqw,28cqh),148px);display:inline-block}
 .title.m h1{transform:scaleX(-1)}
 .tick{flex:none;overflow:hidden;white-space:nowrap;background:var(--y);color:var(--k);margin:min(14px,1.6vh) 0}
 .tick span{display:inline-block;animation:mq 22s linear infinite}
@@ -230,7 +231,7 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
     $("nw-len").textContent=fmt(v.sec);
     $("nw-link").href="https://www.youtube.com/watch?v="+v.id;
     fb.href="https://www.youtube.com/watch?v="+v.id;
-    fb.querySelector("img").src="https://i.ytimg.com/vi/"+v.id+"/maxresdefault.jpg";
+    const im=fb.querySelector("img");im.onerror=()=>{im.onerror=null;im.src="https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg"};im.src="https://i.ytimg.com/vi/"+v.id+"/maxresdefault.jpg";
     fb.querySelector(".ctr").textContent="SP "+Math.floor(v.sec/3600)+":"+p2(Math.floor(v.sec%3600/60))+":"+p2(v.sec%60);
     embed("https://www.youtube-nocookie.com/embed/"+v.id+"?rel=0&modestbranding=1&color=white&enablejsapi=1&playsinline=1");
   };
@@ -283,9 +284,10 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
       const el=document.activeElement; if(el&&(el.tagName==="INPUT"||el.tagName==="TEXTAREA"||el.isContentEditable))return;
       if(/^[0-9]$/.test(e.key)){
         e.preventDefault(); clearTimeout(tHide);
+        if(buf.length>=3)return;
         buf+=e.key; paint();
         clearTimeout(tGo);
-        if(buf.length>=3)setTimeout(go,350); else tGo=setTimeout(go,2000);
+        tGo=setTimeout(go,buf.length>=3?350:2000);
       }else if(e.key==="Backspace"&&buf){e.preventDefault();buf=buf.slice(0,-1);clearTimeout(tGo);if(buf){paint();tGo=setTimeout(go,2000)}else osd.hidden=true}
       else if(e.key==="Escape"&&buf){buf="";clearTimeout(tGo);osd.hidden=true}
     });
