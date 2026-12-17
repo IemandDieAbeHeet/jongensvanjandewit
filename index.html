@@ -171,6 +171,7 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
     pages.forEach(p=>p.hidden=p!==pg);
     // leaving "Nieuw" pauses the mini-player
     if(pg.id!=="nieuw"){const yt=document.getElementById("yt");if(yt&&yt.contentWindow)try{yt.contentWindow.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"https://www.youtube-nocookie.com")}catch(e){}}
+    if(pg.id==="nieuw"&&window.jvApplyEmbed)window.jvApplyEmbed();
     scrollTo(0,0);
   };
   // ===== YouTube koppeling =====
@@ -186,7 +187,11 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
   document.addEventListener("securitypolicyviolation",e=>{
     if(/youtube/.test(e.blockedURI||"")&&!embedBlocked){embedBlocked=true;yt.removeAttribute("src");yt.hidden=true;fb.hidden=false}
   });
-  const embed=src=>{if(!embedBlocked)yt.src=src};
+  // de speler laadt pas als Nieuw zichtbaar is: verborgen geladen kiest YouTube een korrelige cover
+  let pendingSrc="";
+  const applyEmbed=()=>{if(pendingSrc&&!embedBlocked&&!document.getElementById("nieuw").hidden&&yt.src!==pendingSrc)yt.src=pendingSrc};
+  window.jvApplyEmbed=applyEmbed;
+  const embed=src=>{pendingSrc=src;applyEmbed()};
   const fmt=sec=>{const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return (h?h+":"+p2(m):m)+":"+p2(s)};
   const isoSec=d=>{const m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(d||"")||[];return (+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0)};
   const setTicker=t=>{$("ticker").textContent=Array(6).fill("\u00a0NIEUW OP JVJDW: "+t.toUpperCase()+" \u25a0").join("")};
