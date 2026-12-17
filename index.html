@@ -148,7 +148,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   <p class="h2">AFLEVERINGEN</p>
   <h2 class="fat big">Afleveringen</h2>
   <ul class="idx" id="eplist">
-    <li><a href="#afleveringen" aria-disabled="true" tabindex="-1" style="opacity:.55;pointer-events:none"><span class="n">002</span><span class="t">VOLGENDE WEEK</span><span class="d"></span><span class="v">--:--</span></a></li>
+    <li><a href="#afleveringen" aria-disabled="true" tabindex="-1" style="opacity:.55;pointer-events:none"><span class="n">002</span><span class="t">BINNENKORT BESCHIKBAAR</span><span class="d"></span><span class="v">--:--</span></a></li>
     <li><a href="#nieuw"><span class="n">001</span><span class="t">NO SIGNATURE</span><span class="d"></span><span class="v">4:30</span></a></li>
   </ul>
   <a class="go" href="https://www.youtube.com/@Jongens_van_Jan_de_Witt" target="_blank" rel="noopener">ALLES OP YOUTUBE &#8599;</a>
@@ -260,7 +260,7 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
       for(const [c,txt] of [["n",n],["t",t],["d",""],["v",v]]){const sp=document.createElement("span");sp.className=c;sp.textContent=txt;a.append(sp)}
       li.append(a);ul.append(li);
     };
-    row(p3(list.length+1),"VOLGENDE WEEK","--:--","#afleveringen",null,true);
+    row(p3(list.length+1),"BINNENKORT BESCHIKBAAR","--:--","#afleveringen",null,true);
     list.forEach((v,i)=>row(p3(list.length-i),v.title.toUpperCase(),fmt(v.sec),i===0?"#nieuw":"#"+p3(list.length-i),v.id));
     pickEpisode();
     fitDots();
