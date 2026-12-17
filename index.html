@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jongens van Jan de Witt</title>
 <link rel="icon" href="favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4">
@@ -30,7 +30,7 @@ html,body{height:100%}
 body{margin:0;background:var(--k);color:var(--w);font:clamp(14px,min(2.3vw,3.4vh),30px)/1.15 VT323,"Courier New",monospace;overflow:hidden;-webkit-font-smoothing:none}
 a{color:inherit;text-decoration:none}
 .fat{font-family:Arial,Helvetica,sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1;margin:0;text-shadow:0.0500em 0.0000em,0.0496em 0.0065em,0.0483em 0.0129em,0.0462em 0.0191em,0.0433em 0.0250em,0.0397em 0.0304em,0.0354em 0.0354em,0.0304em 0.0397em,0.0250em 0.0433em,0.0191em 0.0462em,0.0129em 0.0483em,0.0065em 0.0496em,0.0000em 0.0500em,-0.0065em 0.0496em,-0.0129em 0.0483em,-0.0191em 0.0462em,-0.0250em 0.0433em,-0.0304em 0.0397em,-0.0354em 0.0354em,-0.0397em 0.0304em,-0.0433em 0.0250em,-0.0462em 0.0191em,-0.0483em 0.0129em,-0.0496em 0.0065em,-0.0500em 0.0000em,-0.0496em -0.0065em,-0.0483em -0.0129em,-0.0462em -0.0191em,-0.0433em -0.0250em,-0.0397em -0.0304em,-0.0354em -0.0354em,-0.0304em -0.0397em,-0.0250em -0.0433em,-0.0191em -0.0462em,-0.0129em -0.0483em,-0.0065em -0.0496em,-0.0000em -0.0500em,0.0065em -0.0496em,0.0129em -0.0483em,0.0191em -0.0462em,0.0250em -0.0433em,0.0304em -0.0397em,0.0354em -0.0354em,0.0397em -0.0304em,0.0433em -0.0250em,0.0462em -0.0191em,0.0483em -0.0129em,0.0496em -0.0065em,0.0250em 0.0000em,0.0241em 0.0065em,0.0217em 0.0125em,0.0177em 0.0177em,0.0125em 0.0217em,0.0065em 0.0241em,0.0000em 0.0250em,-0.0065em 0.0241em,-0.0125em 0.0217em,-0.0177em 0.0177em,-0.0217em 0.0125em,-0.0241em 0.0065em,-0.0250em 0.0000em,-0.0241em -0.0065em,-0.0217em -0.0125em,-0.0177em -0.0177em,-0.0125em -0.0217em,-0.0065em -0.0241em,-0.0000em -0.0250em,0.0065em -0.0241em,0.0125em -0.0217em,0.0177em -0.0177em,0.0217em -0.0125em,0.0241em -0.0065em}
-.tv{position:relative;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:clamp(10px,min(2.4vw,3vh),28px) max(16px,4vw)}
+.tv{position:relative;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:calc(clamp(10px,min(2.4vw,3vh),28px) + env(safe-area-inset-top)) calc(max(16px,4vw) + env(safe-area-inset-right)) calc(clamp(10px,min(2.4vw,3vh),28px) + env(safe-area-inset-bottom)) calc(max(16px,4vw) + env(safe-area-inset-left))}
 .row{display:flex;justify-content:space-between;gap:1ch;flex-wrap:wrap}
 .inv{background:var(--w);color:var(--b);padding:0 .3ch}
 a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--y);outline-offset:2px}
@@ -62,7 +62,8 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 /* telefoon liggend: de titel-animatie over het hele scherm (een website kan de stand niet vastzetten) */
 #ltitle{display:none}
 @media (orientation:landscape) and (max-height:520px) and (pointer:coarse){
-  #ltitle{display:grid;position:fixed;inset:0;z-index:100;border:0}
+  #ltitle{display:grid;position:fixed;inset:0;z-index:100;border:0;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+  html,body{background:transparent}
   #ltitle h1{font-size:min(26vh,12vw)}
   .tv{visibility:hidden}
 }
