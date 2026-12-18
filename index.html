@@ -1,406 +1,1069 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Jongens van Jan de Witt</title>
-<link rel="icon" href="favicon.ico?v=4" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4">
-<link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png?v=4">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
-<meta name="description" content="Iedere week een nieuwe aflevering van Jongens van Jan de Witt.">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="JVJDW.NL">
-<meta property="og:title" content="Jongens van Jan de Witt">
-<meta property="og:description" content="Iedere week een nieuwe aflevering.">
-<meta property="og:url" content="https://jvjdw.nl/">
-<meta property="og:image" content="https://jvjdw.nl/og.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Jongens van Jan de Witt">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="Website voor de online-videoserie Jongens van Jan de Witt, vormgegeven als teletekst op het blauwe scherm van een oude videorecorder. Bezoekers bladeren met gekleurde toetsen naar de nieuwste aflevering in een ingebouwde speler, het overzicht van afleveringen en het YouTube-kanaal. Vette ronde Helvetica-titel die spiegelt en pixelachtige teletekstletters.">
-<link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://www.google.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="preconnect" href="https://www.youtube.com">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=VT323&family=Tektur:wght@400;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--b:#0000aa;--k:#000;--w:#fff;--y:#ffff55;--c:#55ffff;--r:#ff5555;--g:#55ff55}
-*{box-sizing:border-box;min-width:0}
-html,body{height:100%}
-body{margin:0;background:var(--k);color:var(--w);font:clamp(14px,min(2.3vw,3.4vh),30px)/1.15 VT323,"Courier New",monospace;overflow:hidden;-webkit-font-smoothing:none}
-a{color:inherit;text-decoration:none}
-.fat{font-family:Arial,Helvetica,sans-serif;font-weight:400;letter-spacing:-.02em;line-height:1;margin:0;text-shadow:0.0500em 0.0000em,0.0496em 0.0065em,0.0483em 0.0129em,0.0462em 0.0191em,0.0433em 0.0250em,0.0397em 0.0304em,0.0354em 0.0354em,0.0304em 0.0397em,0.0250em 0.0433em,0.0191em 0.0462em,0.0129em 0.0483em,0.0065em 0.0496em,0.0000em 0.0500em,-0.0065em 0.0496em,-0.0129em 0.0483em,-0.0191em 0.0462em,-0.0250em 0.0433em,-0.0304em 0.0397em,-0.0354em 0.0354em,-0.0397em 0.0304em,-0.0433em 0.0250em,-0.0462em 0.0191em,-0.0483em 0.0129em,-0.0496em 0.0065em,-0.0500em 0.0000em,-0.0496em -0.0065em,-0.0483em -0.0129em,-0.0462em -0.0191em,-0.0433em -0.0250em,-0.0397em -0.0304em,-0.0354em -0.0354em,-0.0304em -0.0397em,-0.0250em -0.0433em,-0.0191em -0.0462em,-0.0129em -0.0483em,-0.0065em -0.0496em,-0.0000em -0.0500em,0.0065em -0.0496em,0.0129em -0.0483em,0.0191em -0.0462em,0.0250em -0.0433em,0.0304em -0.0397em,0.0354em -0.0354em,0.0397em -0.0304em,0.0433em -0.0250em,0.0462em -0.0191em,0.0483em -0.0129em,0.0496em -0.0065em,0.0250em 0.0000em,0.0241em 0.0065em,0.0217em 0.0125em,0.0177em 0.0177em,0.0125em 0.0217em,0.0065em 0.0241em,0.0000em 0.0250em,-0.0065em 0.0241em,-0.0125em 0.0217em,-0.0177em 0.0177em,-0.0217em 0.0125em,-0.0241em 0.0065em,-0.0250em 0.0000em,-0.0241em -0.0065em,-0.0217em -0.0125em,-0.0177em -0.0177em,-0.0125em -0.0217em,-0.0065em -0.0241em,-0.0000em -0.0250em,0.0065em -0.0241em,0.0125em -0.0217em,0.0177em -0.0177em,0.0217em -0.0125em,0.0241em -0.0065em}
-.tv{position:relative;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:calc(clamp(10px,min(2.4vw,3vh),28px) + env(safe-area-inset-top)) calc(max(16px,4vw) + env(safe-area-inset-right)) calc(clamp(10px,min(2.4vw,3vh),28px) + env(safe-area-inset-bottom)) calc(max(16px,4vw) + env(safe-area-inset-left))}
-.row{display:flex;justify-content:space-between;gap:1ch;flex-wrap:wrap}
-.inv{background:var(--w);color:var(--b);padding:0 .3ch}
-a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--y);outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>Jongens van Jan de Witt</title>
+    <link rel="icon" href="favicon.ico?v=4" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4">
+    <link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png?v=4">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
+    <meta name="description" content="Iedere week een nieuwe aflevering van Jongens van Jan de Witt.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="JVJDW.NL">
+    <meta property="og:title" content="Jongens van Jan de Witt">
+    <meta property="og:description" content="Iedere week een nieuwe aflevering.">
+    <meta property="og:url" content="https://jvjdw.nl/">
+    <meta property="og:image" content="https://jvjdw.nl/og.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Jongens van Jan de Witt">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="claude:search"
+          content="Website voor de online-videoserie Jongens van Jan de Witt, vormgegeven als teletekst op het blauwe scherm van een oude videorecorder. Bezoekers bladeren met gekleurde toetsen naar de nieuwste aflevering in een ingebouwde speler, het overzicht van afleveringen en het YouTube-kanaal. Vette ronde Helvetica-titel die spiegelt en pixelachtige teletekstletters.">
+    <link rel="preconnect" href="https://www.youtube-nocookie.com">
+    <link rel="preconnect" href="https://www.google.com">
+    <link rel="preconnect" href="https://i.ytimg.com">
+    <link rel="preconnect" href="https://www.youtube.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=VT323&family=Tektur:wght@400;700&family=Orbitron:wght@700;900&display=swap"
+          rel="stylesheet">
+    <style>
+        :root {
+            color-scheme: dark;
+            --b: #0000aa;
+            --k: #000;
+            --w: #fff;
+            --y: #ffff55;
+            --c: #55ffff;
+            --r: #ff5555;
+            --g: #55ff55
+        }
 
-.head{align-items:center;margin-bottom:clamp(10px,1.6vw,20px)}
-.head .l{display:flex;align-items:center;gap:1.2ch}
-.flogo.flip{transform:scaleX(-1)}
-#clock{color:var(--y)}
+        * {
+            box-sizing: border-box;
+            min-width: 0
+        }
 
-.page[hidden]{display:none}
-/* telefoon liggend: de titel-animatie over het hele scherm (een website kan de stand niet vastzetten) */
-#ltitle{display:none}
-@media (orientation:landscape) and (max-height:520px) and (pointer:coarse){
-  #ltitle{display:grid;position:fixed;inset:0;z-index:100;border:0;padding:0 env(safe-area-inset-right) 0 env(safe-area-inset-left)}
-  #ltitle h1{font-size:min(26vh,12vw)}
-  .tv{visibility:hidden}
-}
-/* paginanummer intikken, zoals op tv */
-.osdnum{position:fixed;top:clamp(56px,11vh,120px);right:max(28px,6vw);z-index:50;font:clamp(56px,10vw,128px)/1 VT323,"Courier New",monospace;color:var(--g);letter-spacing:.08em;text-shadow:.06em .06em 0 var(--k),-.03em -.03em 0 var(--k);pointer-events:none}
-.osdnum[hidden]{display:none}
-.osdnum.bad{color:var(--r)}
-/* Nieuw blijft onzichtbaar op ware grootte staan, zodat de speler al laadt én weet hoe groot hij is */
-#nieuw[hidden]{display:flex;position:absolute;inset:0;visibility:hidden;pointer-events:none}
-.page{flex:1;min-height:0;display:flex;flex-direction:column}
-.title{flex:1;min-height:0;display:grid;place-items:center;overflow:hidden;background:var(--b);color:var(--w);text-align:center;padding:8px 12px;border:2px solid var(--w)}
-.title[data-c=w]{background:var(--w);color:var(--k)}
-.title[data-c=k]{background:var(--k);color:var(--w)}
-.title[data-c=r]{background:var(--r);color:var(--w)}
-.title[data-c=g]{background:var(--g);color:var(--w)}
-.title[data-c=y]{background:var(--y);color:var(--w)}
-.title[data-c=c]{background:var(--c);color:var(--w)}
-.title{container-type:size}
-.title h1{font-size:clamp(16px,min(12vw,11vh,14cqw,28cqh),148px);display:inline-block}
-.title.m h1{transform:scaleX(-1)}
-.tick{flex:none;overflow:hidden;white-space:nowrap;background:var(--y);color:var(--k);margin:min(14px,1.6vh) 0}
-.tick span{display:inline-block;animation:mq 22s linear infinite}
-@keyframes mq{to{transform:translateX(-50%)}}
-.idx{list-style:none;margin:8px 0 0;padding:0}
-.idx a{display:flex;gap:1ch;padding:min(4px,.5vh) 0}
-.idx a:hover .t,.idx a:focus-visible .t{background:var(--w);color:var(--b)}
-.idx .n{color:var(--y);flex:none;width:3ch}
-.idx .t{flex:none}
-.idx .d{flex:1;min-width:0;overflow:hidden;white-space:nowrap;color:var(--c)}
-.idx .v{flex:none;color:var(--w)}
+        html, body {
+            height: 100%
+        }
 
-.h2{color:var(--y);margin:0 0 12px;font-size:1em;font-weight:400}
-.big{font-size:clamp(26px,min(5.2vw,8vh),76px);margin:0 0 min(18px,2vh);overflow-wrap:anywhere}
-.vid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:clamp(12px,3vw,40px);align-items:start}
-.vbox{container-type:size;height:100%;min-height:0}
-.screen{position:relative;display:block;aspect-ratio:16/9;width:min(100cqw,100cqh * 16 / 9);border:2px solid var(--w);background:var(--k);overflow:hidden}
-.screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.screen .fallback{position:absolute;inset:0;display:block}
-.screen .fallback[hidden]{display:none}
-.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05)}
-.screen .osd{position:absolute;left:3%;top:4%;color:var(--w);text-shadow:2px 2px 0 var(--k);font-size:clamp(22px,2.6vw,34px)}
-.screen .ctr{position:absolute;right:3%;bottom:4%;color:var(--w);text-shadow:2px 2px 0 var(--k);font-size:clamp(22px,2.6vw,34px)}
-.screen .fallback:hover .osd{color:var(--y)}
-.meta{margin:0}
-.meta div{display:flex;justify-content:space-between;gap:1ch;border-bottom:2px dotted var(--c);padding:6px 0}
-.meta dt{color:var(--c)}.meta dd{margin:0}
-.go{display:inline-block;margin-top:18px;background:var(--w);color:var(--b);padding:4px 1ch}
-.go:hover{background:var(--y);color:var(--k)}
-@media(max-width:760px){.vid{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start}.vbox{container-type:normal;height:auto}.screen{width:100%}}
+        body {
+            margin: 0;
+            background: var(--k);
+            color: var(--w);
+            font: clamp(14px, min(2.3vw, 3.4vh), 30px)/1.15 VT323, "Courier New", monospace;
+            overflow: hidden;
+            -webkit-font-smoothing: none
+        }
 
-#geheim{padding:0;position:relative}
-#geheim iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-#geheim .go{position:absolute;left:12px;z-index:1;margin-top:0}
-#geheim .go:first-of-type{top:12px}
-#geheim .assoc{position:absolute;left:12px;top:60px;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
-#geheim .assoc .go{position:static}
-#geheim .assoc .tag{font-size:.65em;color:var(--w);text-shadow:1px 1px 0 var(--b)}
+        a {
+            color: inherit;
+            text-decoration: none
+        }
 
-footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
-.flogo{font-size:clamp(16px,min(3vw,4.2vh),40px);display:inline-block;cursor:pointer;user-select:none;text-align:center}
-.foot{align-items:end;margin-bottom:14px}
-.foot small{font-size:.8em;color:var(--c)}
-.bpmbox{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
-#bpm{display:none}
-#bpm.hit,#bpm.hit input{background:var(--y);color:var(--k)}
-#bpmval{font:inherit;color:inherit;background:none;border:0;border-bottom:2px dotted var(--y);width:4.2ch;text-align:right;padding:0;min-height:36px}
-#bpmval:focus{outline:none;background:var(--w);color:var(--b);border-bottom-color:var(--w)}
-.fast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.fast a{display:flex;align-items:center;justify-content:center;min-height:clamp(32px,6vh,44px);color:var(--k);text-align:center;padding:2px 6px}
-.fast a:nth-child(1){background:var(--r)}.fast a:nth-child(2){background:var(--g)}.fast a:nth-child(3){background:var(--y)}.fast a:nth-child(4){background:var(--c)}
-.fast a:hover{outline:2px solid var(--w);outline-offset:-4px}
-@media(max-width:560px){.fast{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
+        .fat {
+            font-family: Arial, Helvetica, sans-serif;
+            font-weight: 400;
+            letter-spacing: -.02em;
+            line-height: 1;
+            margin: 0;
+            text-shadow: 0.0500em 0.0000em, 0.0496em 0.0065em, 0.0483em 0.0129em, 0.0462em 0.0191em, 0.0433em 0.0250em, 0.0397em 0.0304em, 0.0354em 0.0354em, 0.0304em 0.0397em, 0.0250em 0.0433em, 0.0191em 0.0462em, 0.0129em 0.0483em, 0.0065em 0.0496em, 0.0000em 0.0500em, -0.0065em 0.0496em, -0.0129em 0.0483em, -0.0191em 0.0462em, -0.0250em 0.0433em, -0.0304em 0.0397em, -0.0354em 0.0354em, -0.0397em 0.0304em, -0.0433em 0.0250em, -0.0462em 0.0191em, -0.0483em 0.0129em, -0.0496em 0.0065em, -0.0500em 0.0000em, -0.0496em -0.0065em, -0.0483em -0.0129em, -0.0462em -0.0191em, -0.0433em -0.0250em, -0.0397em -0.0304em, -0.0354em -0.0354em, -0.0304em -0.0397em, -0.0250em -0.0433em, -0.0191em -0.0462em, -0.0129em -0.0483em, -0.0065em -0.0496em, -0.0000em -0.0500em, 0.0065em -0.0496em, 0.0129em -0.0483em, 0.0191em -0.0462em, 0.0250em -0.0433em, 0.0304em -0.0397em, 0.0354em -0.0354em, 0.0397em -0.0304em, 0.0433em -0.0250em, 0.0462em -0.0191em, 0.0483em -0.0129em, 0.0496em -0.0065em, 0.0250em 0.0000em, 0.0241em 0.0065em, 0.0217em 0.0125em, 0.0177em 0.0177em, 0.0125em 0.0217em, 0.0065em 0.0241em, 0.0000em 0.0250em, -0.0065em 0.0241em, -0.0125em 0.0217em, -0.0177em 0.0177em, -0.0217em 0.0125em, -0.0241em 0.0065em, -0.0250em 0.0000em, -0.0241em -0.0065em, -0.0217em -0.0125em, -0.0177em -0.0177em, -0.0125em -0.0217em, -0.0065em -0.0241em, -0.0000em -0.0250em, 0.0065em -0.0241em, 0.0125em -0.0217em, 0.0177em -0.0177em, 0.0217em -0.0125em, 0.0241em -0.0065em
+        }
+
+        .tv {
+            position: relative;
+            height: 100vh;
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            padding: calc(clamp(10px, min(2.4vw, 3vh), 28px) + env(safe-area-inset-top)) calc(max(16px, 4vw) + env(safe-area-inset-right)) calc(clamp(10px, min(2.4vw, 3vh), 28px) + env(safe-area-inset-bottom)) calc(max(16px, 4vw) + env(safe-area-inset-left))
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            gap: 1ch;
+            flex-wrap: wrap
+        }
+
+        .inv {
+            background: var(--w);
+            color: var(--b);
+            padding: 0 .3ch
+        }
+
+        a:focus-visible, button:focus-visible, [tabindex]:focus-visible {
+            outline: 3px solid var(--y);
+            outline-offset: 2px
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation: none !important;
+                transition: none !important
+            }
+        }
+
+        .head {
+            align-items: center;
+            margin-bottom: clamp(10px, 1.6vw, 20px)
+        }
+
+        .head .l {
+            display: flex;
+            align-items: center;
+            gap: 1.2ch
+        }
+
+        .flogo.flip {
+            transform: scaleX(-1)
+        }
+
+        #clock {
+            color: var(--y)
+        }
+
+        .page[hidden] {
+            display: none
+        }
+
+        #ltitle {
+            display: none
+        }
+
+        @media (orientation: landscape) and (max-height: 520px) and (pointer: coarse) {
+            #ltitle {
+                display: grid;
+                position: fixed;
+                inset: 0;
+                z-index: 100;
+                border: 0;
+                padding: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left)
+            }
+
+            #ltitle h1 {
+                font-size: min(26vh, 12vw)
+            }
+
+            .tv {
+                visibility: hidden
+            }
+        }
+
+        .osdnum {
+            position: fixed;
+            top: clamp(56px, 11vh, 120px);
+            right: max(28px, 6vw);
+            z-index: 50;
+            font: clamp(56px, 10vw, 128px)/1 VT323, "Courier New", monospace;
+            color: var(--g);
+            letter-spacing: .08em;
+            text-shadow: .06em .06em 0 var(--k), -.03em -.03em 0 var(--k);
+            pointer-events: none
+        }
+
+        .osdnum[hidden] {
+            display: none
+        }
+
+        .osdnum.bad {
+            color: var(--r)
+        }
+
+        #nieuw[hidden] {
+            display: flex;
+            position: absolute;
+            inset: 0;
+            visibility: hidden;
+            pointer-events: none
+        }
+
+        .page {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column
+        }
+
+        .title {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            background: var(--b);
+            color: var(--w);
+            text-align: center;
+            padding: 8px 12px;
+            border: 2px solid var(--w);
+            container-type: size
+        }
+
+        .title[data-c=w] {
+            background: var(--w);
+            color: var(--k)
+        }
+
+        .title[data-c=k] {
+            background: var(--k);
+            color: var(--w)
+        }
+
+        .title[data-c=r] {
+            background: var(--r);
+            color: var(--w)
+        }
+
+        .title[data-c=g] {
+            background: var(--g);
+            color: var(--w)
+        }
+
+        .title[data-c=y] {
+            background: var(--y);
+            color: var(--w)
+        }
+
+        .title[data-c=c] {
+            background: var(--c);
+            color: var(--w)
+        }
+
+        .title h1 {
+            font-size: clamp(16px, min(12vw, 11vh, 14cqw, 28cqh), 148px);
+            display: inline-block
+        }
+
+        .title.m h1 {
+            transform: scaleX(-1)
+        }
+
+        .tick {
+            flex: none;
+            overflow: hidden;
+            white-space: nowrap;
+            background: var(--y);
+            color: var(--k);
+            margin: min(14px, 1.6vh) 0
+        }
+
+        .tick span {
+            display: inline-block;
+            animation: mq 22s linear infinite
+        }
+
+        @keyframes mq {
+            to {
+                transform: translateX(-50%)
+            }
+        }
+
+        .idx {
+            list-style: none;
+            margin: 8px 0 0;
+            padding: 0
+        }
+
+        .idx a {
+            display: flex;
+            gap: 1ch;
+            padding: min(4px, .5vh) 0
+        }
+
+        .idx a:hover .t, .idx a:focus-visible .t {
+            background: var(--w);
+            color: var(--b)
+        }
+
+        .idx .n {
+            color: var(--y);
+            flex: none;
+            width: 3ch
+        }
+
+        .idx .t {
+            flex: none
+        }
+
+        .idx .d {
+            flex: 1;
+            min-width: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            color: var(--c)
+        }
+
+        .idx .v {
+            flex: none;
+            color: var(--w)
+        }
+
+        .h2 {
+            color: var(--y);
+            margin: 0 0 12px;
+            font-size: 1em;
+            font-weight: 400
+        }
+
+        .big {
+            font-size: clamp(26px, min(5.2vw, 8vh), 76px);
+            margin: 0 0 min(18px, 2vh);
+            overflow-wrap: anywhere
+        }
+
+        .vid {
+            flex: 1;
+            min-height: 0;
+            display: grid;
+            grid-template-columns:minmax(0, 1.5fr) minmax(0, 1fr);
+            grid-template-rows:minmax(0, 1fr);
+            gap: clamp(12px, 3vw, 40px);
+            align-items: start
+        }
+
+        .vbox {
+            container-type: size;
+            height: 100%;
+            min-height: 0
+        }
+
+        .screen {
+            position: relative;
+            display: block;
+            aspect-ratio: 16/9;
+            width: min(100cqw, 100cqh * 16 / 9);
+            border: 2px solid var(--w);
+            background: var(--k);
+            overflow: hidden
+        }
+
+        .screen iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0
+        }
+
+        .screen .fallback {
+            position: absolute;
+            inset: 0;
+            display: block
+        }
+
+        .screen .fallback[hidden] {
+            display: none
+        }
+
+        .screen img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(.9) contrast(1.05)
+        }
+
+        .screen .osd {
+            position: absolute;
+            left: 3%;
+            top: 4%;
+            color: var(--w);
+            text-shadow: 2px 2px 0 var(--k);
+            font-size: clamp(22px, 2.6vw, 34px)
+        }
+
+        .screen .ctr {
+            position: absolute;
+            right: 3%;
+            bottom: 4%;
+            color: var(--w);
+            text-shadow: 2px 2px 0 var(--k);
+            font-size: clamp(22px, 2.6vw, 34px)
+        }
+
+        .screen .fallback:hover .osd {
+            color: var(--y)
+        }
+
+        .meta {
+            margin: 0
+        }
+
+        .meta div {
+            display: flex;
+            justify-content: space-between;
+            gap: 1ch;
+            border-bottom: 2px dotted var(--c);
+            padding: 6px 0
+        }
+
+        .meta dt {
+            color: var(--c)
+        }
+
+        .meta dd {
+            margin: 0
+        }
+
+        .go {
+            display: inline-block;
+            margin-top: 18px;
+            background: var(--w);
+            color: var(--b);
+            padding: 4px 1ch
+        }
+
+        .go:hover {
+            background: var(--y);
+            color: var(--k)
+        }
+
+        @media (max-width: 760px) {
+            .vid {
+                grid-template-columns:1fr;
+                grid-template-rows:auto auto;
+                align-content: start
+            }
+
+            .vbox {
+                container-type: normal;
+                height: auto
+            }
+
+            .screen {
+                width: 100%
+            }
+        }
+
+        #geheim {
+            padding: 0;
+            position: relative
+        }
+
+        #geheim iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0
+        }
+
+        #geheim .go {
+            position: absolute;
+            left: 12px;
+            z-index: 1;
+            margin-top: 0
+        }
+
+        #geheim .go:first-of-type {
+            top: 12px
+        }
+
+        #geheim .assoc {
+            position: absolute;
+            left: 12px;
+            top: 60px;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px
+        }
+
+        #geheim .assoc .go {
+            position: static
+        }
+
+        #geheim .assoc .tag {
+            font-size: .65em;
+            color: var(--w);
+            text-shadow: 1px 1px 0 var(--b)
+        }
+
+        footer {
+            flex: none;
+            margin-top: clamp(8px, min(3vw, 2.4vh), 32px)
+        }
+
+        .flogo {
+            font-size: clamp(16px, min(3vw, 4.2vh), 40px);
+            display: inline-block;
+            cursor: pointer;
+            user-select: none;
+            text-align: center;
+            border: 0;
+            background: none;
+            color: inherit;
+            font-family: inherit;
+            font-weight: inherit;
+            padding: 0
+        }
+
+        .foot {
+            align-items: end;
+            margin-bottom: 14px
+        }
+
+        .foot small {
+            font-size: .8em;
+            color: var(--c)
+        }
+
+        .bpmbox {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 2px
+        }
+
+        #bpm {
+            display: none
+        }
+
+        #bpm.hit, #bpm.hit input {
+            background: var(--y);
+            color: var(--k)
+        }
+
+        #bpmval {
+            font: inherit;
+            color: inherit;
+            background: none;
+            border: 0;
+            border-bottom: 2px dotted var(--y);
+            width: 4.2ch;
+            text-align: right;
+            padding: 0;
+            min-height: 36px
+        }
+
+        #bpmval:focus {
+            outline: none;
+            background: var(--w);
+            color: var(--b);
+            border-bottom-color: var(--w)
+        }
+
+        .fast {
+            display: grid;
+            grid-template-columns:repeat(4, minmax(0, 1fr));
+            gap: 6px
+        }
+
+        .fast a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: clamp(32px, 6vh, 44px);
+            color: var(--k);
+            text-align: center;
+            padding: 2px 6px
+        }
+
+        .fast a:nth-child(1) {
+            background: var(--r)
+        }
+
+        .fast a:nth-child(2) {
+            background: var(--g)
+        }
+
+        .fast a:nth-child(3) {
+            background: var(--y)
+        }
+
+        .fast a:nth-child(4) {
+            background: var(--c)
+        }
+
+        .fast a:hover {
+            outline: 2px solid var(--w);
+            outline-offset: -4px
+        }
+
+        @media (max-width: 560px) {
+            .fast {
+                grid-template-columns:repeat(2, minmax(0, 1fr))
+            }
+        }
+    </style>
 </head>
 <body>
 <div class="turn title" id="ltitle" aria-hidden="true"><h1 class="fat">Jongens<br>van<br>Jan de Witt</h1></div>
 <div class="tv">
-<div class="osdnum" id="osdnum" aria-live="polite" hidden></div>
+    <div class="osdnum" id="osdnum" aria-live="polite" hidden></div>
 
-<header class="row head">
-  <div class="l">
-    <span>JVJDW.NL</span>
-  </div>
-  <span id="clock">&nbsp;</span>
-</header>
+    <header class="row head">
+        <div class="l">
+            <span>JVJDW.NL</span>
+        </div>
+        <span id="clock">&nbsp;</span>
+    </header>
 
-<main style="flex:1;min-height:0;display:flex;flex-direction:column;position:relative">
+    <main style="flex:1;min-height:0;display:flex;flex-direction:column;position:relative">
 
-<section class="page" id="home">
-  <div class="title"><h1 class="fat">Jongens<br>van<br>Jan de Witt</h1></div>
-  <div class="tick" aria-hidden="true"><span id="ticker">&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;</span></div>
-  <ul class="idx">
-    <li><a href="#nieuw"><span class="t">NIEUW</span><span class="d"></span><span class="v" id="idx-new">NO SIGNATURE</span></a></li>
-    <li><a href="#afleveringen"><span class="t">AFLEVERINGEN</span><span class="d"></span><span class="v" id="idx-count">1</span></a></li>
-    <li><a href="https://www.youtube.com/@Jongens_van_Jan_de_Witt" target="_blank" rel="noopener"><span class="t">YOUTUBE</span><span class="d"></span><span class="v">&#8599;</span></a></li>
-  </ul>
-</section>
+        <section class="page" id="home">
+            <div class="title"><h1 class="fat">Jongens<br>van<br>Jan de Witt</h1></div>
+            <div class="tick" aria-hidden="true"><span id="ticker">&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;</span>
+            </div>
+            <ul class="idx">
+                <li><a href="#nieuw"><span class="t">NIEUW</span><span class="d"></span><span class="v" id="idx-new">NO SIGNATURE</span></a>
+                </li>
+                <li><a href="#afleveringen"><span class="t">AFLEVERINGEN</span><span class="d"></span><span class="v"
+                                                                                                            id="idx-count">1</span></a>
+                </li>
+                <li><a href="https://www.youtube.com/@Jongens_van_Jan_de_Witt" target="_blank" rel="noopener"><span
+                        class="t">YOUTUBE</span><span class="d"></span><span class="v">&#8599;</span></a></li>
+            </ul>
+        </section>
 
-<section class="page" id="nieuw" hidden>
-  <p class="h2" id="nw-label">NIEUW &middot; 001</p>
-  <div class="vid">
-    <div class="vbox"><div class="screen" id="player">
-      <iframe id="yt" title="Nieuwste aflevering van Jongens van Jan de Witt" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      <a class="fallback" id="ytfallback" href="https://www.youtube.com/watch?v=1JYleUW3CyQ" target="_blank" rel="noopener" aria-label="Bekijk NO SIGNATURE op YouTube" hidden>
-        <img src="no-signature.jpg" alt="Drummer met capuchon achter een Sonor-drumstel in een houten studio">
-        <span class="osd">PLAY &#9654;</span><span class="ctr">SP 0:04:30</span>
-      </a>
-    </div></div>
-    <div>
-      <h2 class="fat big" id="nw-title">NO SIGNATURE</h2>
-      <dl class="meta">
-        <div><dt>LENGTE</dt><dd id="nw-len">4:30</dd></div>
-      </dl>
-      <a class="go" id="nw-link" href="https://www.youtube.com/watch?v=1JYleUW3CyQ" target="_blank" rel="noopener">&#9654; KIJK OP YOUTUBE</a>
-    </div>
-  </div>
-</section>
+        <section class="page" id="nieuw" hidden>
+            <p class="h2" id="nw-label">NIEUW &middot; 001</p>
+            <div class="vid">
+                <div class="vbox">
+                    <div class="screen" id="player">
+                        <iframe id="yt" title="Nieuwste aflevering van Jongens van Jan de Witt"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                                allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                        <a class="fallback" id="ytfallback" href="https://www.youtube.com/watch?v=1JYleUW3CyQ"
+                           target="_blank" rel="noopener" aria-label="Bekijk NO SIGNATURE op YouTube" hidden>
+                            <img src="no-signature.jpg"
+                                 alt="Drummer met capuchon achter een Sonor-drumstel in een houten studio">
+                            <span class="osd">PLAY &#9654;</span><span class="ctr">SP 0:04:30</span>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="fat big" id="nw-title">NO SIGNATURE</h2>
+                    <dl class="meta">
+                        <div>
+                            <dt>LENGTE</dt>
+                            <dd id="nw-len">4:30</dd>
+                        </div>
+                    </dl>
+                    <a class="go" id="nw-link" href="https://www.youtube.com/watch?v=1JYleUW3CyQ" target="_blank"
+                       rel="noopener">&#9654; KIJK OP YOUTUBE</a>
+                </div>
+            </div>
+        </section>
 
-<section class="page" id="geheim" hidden>
-  <iframe src="https://www.abesoftware.nl/" title="Abe Software" allowfullscreen></iframe>
-  <a class="go" href="#home">&#9664; TERUG NAAR INDEX</a>
-  <div class="assoc">
-    <a class="go" href="https://www.abesoftware.nl/" target="_blank" rel="noopener">ABE SOFTWARE &#8599;</a>
-    <span class="tag">JVJDW ASSOCIATE</span>
-  </div>
-</section>
+        <section class="page" id="geheim" hidden>
+            <iframe src="https://www.abesoftware.nl/" title="Abe Software" allowfullscreen></iframe>
+            <a class="go" href="#home">&#9664; TERUG NAAR INDEX</a>
+            <div class="assoc">
+                <a class="go" href="https://www.abesoftware.nl/" target="_blank" rel="noopener">ABE SOFTWARE &#8599;</a>
+                <span class="tag">JVJDW ASSOCIATE</span>
+            </div>
+        </section>
 
-<section class="page" id="afleveringen" hidden>
-  <p class="h2">AFLEVERINGEN</p>
-  <h2 class="fat big">Afleveringen</h2>
-  <ul class="idx" id="eplist">
-    <li><a href="#afleveringen" aria-disabled="true" tabindex="-1" style="opacity:.55;pointer-events:none"><span class="n">002</span><span class="t">BINNENKORT BESCHIKBAAR</span><span class="d"></span><span class="v">--:--</span></a></li>
-    <li><a href="#nieuw"><span class="n">001</span><span class="t">NO SIGNATURE</span><span class="d"></span><span class="v">4:30</span></a></li>
-  </ul>
-  <a class="go" href="https://www.youtube.com/@Jongens_van_Jan_de_Witt" target="_blank" rel="noopener">ALLES OP YOUTUBE &#8599;</a>
-</section>
+        <section class="page" id="afleveringen" hidden>
+            <p class="h2">AFLEVERINGEN</p>
+            <h2 class="fat big">Afleveringen</h2>
+            <ul class="idx" id="eplist">
+                <li><a href="#afleveringen" aria-disabled="true" tabindex="-1"
+                       style="opacity:.55;pointer-events:none"><span class="n">002</span><span class="t">BINNENKORT BESCHIKBAAR</span><span
+                        class="d"></span><span class="v">--:--</span></a></li>
+                <li><a href="#nieuw"><span class="n">001</span><span class="t">NO SIGNATURE</span><span
+                        class="d"></span><span class="v">4:30</span></a></li>
+            </ul>
+            <a class="go" href="https://www.youtube.com/@Jongens_van_Jan_de_Witt" target="_blank" rel="noopener">ALLES
+                OP YOUTUBE &#8599;</a>
+        </section>
 
 
-</main>
+    </main>
 
-<footer>
-  <div class="row foot">
-    <div class="fat flogo" id="flogo" role="button" tabindex="0" aria-label="Tik het tempo van de titel" title="Tik het tempo">Jongens<br>van<br>Jan de Witt</div>
-    <div class="bpmbox"><label class="bpmin" id="bpm"><input id="bpmval" type="text" inputmode="numeric" value="75" maxlength="4" aria-label="Tempo in BPM (1 tot 5000)"> BPM</label><small id="copy">&copy; 2026 JONGENS VAN JAN DE WITT</small></div>
-  </div>
-  <nav class="fast" aria-label="Snelkeuze">
-    <a href="#home">INDEX</a>
-    <a href="#nieuw">NIEUW</a>
-    <a href="#afleveringen">AFLEVERINGEN</a>
-    <a href="https://www.youtube.com/@Jongens_van_Jan_de_Witt" target="_blank" rel="noopener">YOUTUBE &#8599;</a>
-  </nav>
-</footer>
+    <footer>
+        <div class="row foot">
+            <button class="fat flogo" id="flogo" type="button" aria-label="Tik het tempo van de titel"
+                    title="Tik het tempo">Jongens<br>van<br>Jan de Witt
+            </button>
+            <div class="bpmbox"><label class="bpmin" id="bpm"><input id="bpmval" type="text" inputmode="numeric"
+                                                                     value="75" maxlength="4"
+                                                                     aria-label="Tempo in BPM (1 tot 5000)"> BPM</label><small
+                    id="copy">&copy; 2026 JONGENS VAN JAN DE WITT</small></div>
+        </div>
+        <nav class="fast" aria-label="Snelkeuze">
+            <a href="#home">INDEX</a>
+            <a href="#nieuw">NIEUW</a>
+            <a href="#afleveringen">AFLEVERINGEN</a>
+            <a href="https://www.youtube.com/@Jongens_van_Jan_de_Witt" target="_blank" rel="noopener">YOUTUBE
+                &#8599;</a>
+        </nav>
+    </footer>
 
 </div>
-<script>
-{
-  const pages=[...document.querySelectorAll(".page")];
-  const dag=["zo","ma","di","wo","do","vr","za"], mnd=["jan","feb","mrt","apr","mei","jun","jul","aug","sep","okt","nov","dec"];
-  const p2=n=>String(n).padStart(2,"0");
-  const clock=document.getElementById("clock");
-  const tick=()=>{const d=new Date();clock.textContent=`${dag[d.getDay()]} ${p2(d.getDate())} ${mnd[d.getMonth()]} ${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`};
-  tick();setInterval(tick,1000);
-  document.getElementById("copy").textContent="\u00a9 "+new Date().getFullYear()+" JONGENS VAN JAN DE WITT";
+<script type="module">
+    {
+        const pages = [...document.querySelectorAll(".page")];
+        const dag = ["zo", "ma", "di", "wo", "do", "vr", "za"],
+            mnd = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"];
+        const p2 = n => String(n).padStart(2, "0");
+        const clock = document.getElementById("clock");
+        const tick = () => {
+            const d = new Date();
+            clock.textContent = `${dag[d.getDay()]} ${p2(d.getDate())} ${mnd[d.getMonth()]} ${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`
+        };
+        tick();
+        setInterval(tick, 1000);
+        document.getElementById("copy").textContent = "\u00a9 " + new Date().getFullYear() + " JONGENS VAN JAN DE WITT";
 
-  const route=()=>{
-    const id=location.hash.slice(1);
-    const secret=id==="404"||id==="500";
-    const ep=!secret&&/^\d{3}$/.test(id);
-    const pg=ep?pages.find(p=>p.id==="nieuw"):(pages.find(p=>p.id===(secret?"geheim":id))||pages[0]);
-    pages.forEach(p=>p.hidden=p!==pg);
-    // leaving "Nieuw" pauses the mini-player
-    if(pg.id!=="nieuw"){const yt=document.getElementById("yt");if(yt&&yt.contentWindow)try{yt.contentWindow.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"https://www.youtube-nocookie.com")}catch(e){}}
-    if(pg.id==="nieuw"&&window.jvEpisode)window.jvEpisode(ep?id:null);
-    if(pg.id==="nieuw"&&window.jvApplyEmbed)window.jvApplyEmbed();
-    scrollTo(0,0);
-  };
-  // ===== YouTube koppeling =====
-  // Plak hier je YouTube Data API-sleutel (beperkt tot jouw domein). Leeg = de site gebruikt de vaste gegevens hieronder.
-  // de afleveringen komen van de Cloudflare Worker; de API-sleutel staat daar veilig en nooit in deze code
-  const WORKER_URL = "https://jvjdw-yt.jvjdw.workers.dev";
-  const CACHE_MIN = 30;    // zo lang (minuten) onthoudt een bezoeker de lijst
+        const route = () => {
+            const id = location.hash.slice(1);
+            const secret = id === "404" || id === "500";
+            const ep = !secret && /^\d{3}$/.test(id);
+            const pg = ep ? pages.find(p => p.id === "nieuw") : (pages.find(p => p.id === (secret ? "geheim" : id)) || pages[0]);
+            pages.forEach(p => p.hidden = p !== pg);
+            if (pg.id !== "nieuw") {
+                const yt = document.getElementById("yt");
+                if (yt && yt.contentWindow) try {
+                    yt.contentWindow.postMessage(JSON.stringify({
+                        event: "command",
+                        func: "pauseVideo",
+                        args: []
+                    }), "https://www.youtube-nocookie.com")
+                } catch (e) {
+                    console.error(e)
+                }
+            }
+            if (pg.id === "nieuw" && window.jvEpisode) window.jvEpisode(ep ? id : null);
+            if (pg.id === "nieuw" && window.jvApplyEmbed) window.jvApplyEmbed();
+            scrollTo(0, 0);
+        };
+        const WORKER_URL = "https://jvjdw-yt.jvjdw.workers.dev";
+        const CACHE_MIN = 30;
 
-  const $=id=>document.getElementById(id);
-  const yt=$("yt"), fb=$("ytfallback");
-  let embedBlocked=false, episodes=[{id:"1JYleUW3CyQ",title:"NO SIGNATURE",sec:270}];
-  const p3=n=>String(n).padStart(3,"0");
-  document.addEventListener("securitypolicyviolation",e=>{
-    if(/youtube/.test(e.blockedURI||"")&&!embedBlocked){embedBlocked=true;yt.removeAttribute("src");yt.hidden=true;fb.hidden=false}
-  });
-  // speler laadt meteen op de achtergrond (Nieuw staat onzichtbaar op ware grootte)
-  let pendingSrc="";
-  const applyEmbed=()=>{if(pendingSrc&&!embedBlocked&&yt.src!==pendingSrc)yt.src=pendingSrc};
-  window.jvApplyEmbed=applyEmbed;
-  const embed=src=>{pendingSrc=src;applyEmbed()};
-  const fmt=sec=>{const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return (h?h+":"+p2(m):m)+":"+p2(s)};
-  const setTicker=t=>{$("ticker").textContent=Array(6).fill("\u00a0NIEUW OP JVJDW: "+t.toUpperCase()+" \u25a0").join("")};
+        const $ = id => document.getElementById(id);
+        const yt = $("yt"), fb = $("ytfallback");
+        let embedBlocked = false, episodes = [{id: "1JYleUW3CyQ", title: "NO SIGNATURE", sec: 270}];
+        const p3 = n => String(n).padStart(3, "0");
+        document.addEventListener("securitypolicyviolation", e => {
+            if (/youtube/.test(e.blockedURI || "") && !embedBlocked) {
+                embedBlocked = true;
+                yt.removeAttribute("src");
+                yt.hidden = true;
+                fb.hidden = false
+            }
+        });
+        let pendingSrc = "";
+        const applyEmbed = () => {
+            if (pendingSrc && !embedBlocked && yt.src !== pendingSrc) yt.src = pendingSrc
+        };
+        window.jvApplyEmbed = applyEmbed;
+        const embed = src => {
+            pendingSrc = src;
+            applyEmbed()
+        };
+        const fmt = sec => {
+            const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+            return (h ? h + ":" + p2(m) : m) + ":" + p2(s)
+        };
+        const setTicker = t => {
+            $("ticker").textContent = new Array(6).fill("\u00a0NIEUW OP JVJDW: " + t.toUpperCase() + " \u25a0").join("")
+        };
 
-  // show one video on "Nieuw": title, length, links, player
-  const show=(v,asEpisode)=>{
-    const nr=p3(episodes.length-episodes.indexOf(v));
-    $("nw-label").textContent=asEpisode?"AFLEVERING "+nr:"NIEUW \u00b7 "+nr;
-    document.title=asEpisode?nr+" "+v.title+" \u2013 Jongens van Jan de Witt":"Jongens van Jan de Witt";
-    $("nw-title").textContent=v.title;
-    $("nw-len").textContent=fmt(v.sec);
-    $("nw-link").href="https://www.youtube.com/watch?v="+v.id;
-    fb.href="https://www.youtube.com/watch?v="+v.id;
-    const im=fb.querySelector("img");im.onerror=()=>{im.onerror=null;im.src="https://i.ytimg.com/vi/"+v.id+"/hqdefault.jpg"};im.src="https://i.ytimg.com/vi/"+v.id+"/maxresdefault.jpg";
-    fb.querySelector(".ctr").textContent="SP "+Math.floor(v.sec/3600)+":"+p2(Math.floor(v.sec%3600/60))+":"+p2(v.sec%60);
-    embed("https://www.youtube-nocookie.com/embed/"+v.id+"?rel=0&modestbranding=1&color=white&enablejsapi=1&playsinline=1");
-  };
+        const show = (v, asEpisode) => {
+            const nr = p3(episodes.length - episodes.indexOf(v));
+            $("nw-label").textContent = asEpisode ? "AFLEVERING " + nr : "NIEUW \u00b7 " + nr;
+            document.title = asEpisode ? nr + " " + v.title + " \u2013 Jongens van Jan de Witt" : "Jongens van Jan de Witt";
+            $("nw-title").textContent = v.title;
+            $("nw-len").textContent = fmt(v.sec);
+            $("nw-link").href = "https://www.youtube.com/watch?v=" + v.id;
+            fb.href = "https://www.youtube.com/watch?v=" + v.id;
+            const im = fb.querySelector("img");
+            im.onerror = () => {
+                im.onerror = null;
+                im.src = "https://i.ytimg.com/vi/" + v.id + "/hqdefault.jpg"
+            };
+            im.src = "https://i.ytimg.com/vi/" + v.id + "/maxresdefault.jpg";
+            fb.querySelector(".ctr").textContent = "SP " + Math.floor(v.sec / 3600) + ":" + p2(Math.floor(v.sec % 3600 / 60)) + ":" + p2(v.sec % 60);
+            embed("https://www.youtube-nocookie.com/embed/" + v.id + "?rel=0&modestbranding=1&color=white&enablejsapi=1&playsinline=1");
+        };
 
-  // everything that depends on the list of episodes
-  const render=list=>{
-    episodes=list;listFinal=true;
-    const latest=list[0];
-    $("idx-new").textContent=latest.title.toUpperCase();
-    $("idx-count").textContent=list.length;
-    setTicker(latest.title);
-    const ul=$("eplist");
-    ul.textContent="";
-    const row=(n,t,v,href,id,dim)=>{
-      const li=document.createElement("li"), a=document.createElement("a");
-      a.href=href; if(id)a.dataset.id=id;
-      if(dim){a.setAttribute("aria-disabled","true");a.tabIndex=-1;a.style.cssText="opacity:.55;pointer-events:none"}
-      for(const [c,txt] of [["n",n],["t",t],["d",""],["v",v]]){const sp=document.createElement("span");sp.className=c;sp.textContent=txt;a.append(sp)}
-      li.append(a);ul.append(li);
-    };
-    row(p3(list.length+1),"BINNENKORT BESCHIKBAAR","--:--","#afleveringen",null,true);
-    list.forEach((v,i)=>row(p3(list.length-i),v.title.toUpperCase(),fmt(v.sec),i===0?"#nieuw":"#"+p3(list.length-i),v.id));
-    pickEpisode();
-    fitDots();
-  };
-  // clicking an episode plays it on "Nieuw"
-  // #001, #002 … tonen die aflevering; #nieuw toont de nieuwste
-  let listFinal=false;
-  const pickEpisode=()=>{
-    const h=location.hash.slice(1);
-    if(/^\d{3}$/.test(h)){const i=episodes.length-parseInt(h,10);if(i>=0&&i<episodes.length)return show(episodes[i],true);if(listFinal){location.replace("#afleveringen");return}}
-    show(episodes[0],false);
-  };
-  window.jvEpisode=pickEpisode;
+        const render = list => {
+            episodes = list;
+            listFinal = true;
+            const latest = list[0];
+            $("idx-new").textContent = latest.title.toUpperCase();
+            $("idx-count").textContent = list.length;
+            setTicker(latest.title);
+            const ul = $("eplist");
+            ul.textContent = "";
+            const row = (n, t, v, href, id, dim) => {
+                const li = document.createElement("li"), a = document.createElement("a");
+                a.href = href;
+                if (id) a.dataset.id = id;
+                if (dim) {
+                    a.setAttribute("aria-disabled", "true");
+                    a.tabIndex = -1;
+                    a.style.cssText = "opacity:.55;pointer-events:none"
+                }
+                for (const [c, txt] of [["n", n], ["t", t], ["d", ""], ["v", v]]) {
+                    const sp = document.createElement("span");
+                    sp.className = c;
+                    sp.textContent = txt;
+                    a.append(sp)
+                }
+                li.append(a);
+                ul.append(li);
+            };
+            row(p3(list.length + 1), "BINNENKORT BESCHIKBAAR", "--:--", "#afleveringen", null, true);
+            list.forEach((v, i) => row(p3(list.length - i), v.title.toUpperCase(), fmt(v.sec), i === 0 ? "#nieuw" : "#" + p3(list.length - i), v.id));
+            pickEpisode();
+            fitDots();
+        };
+        let listFinal = false;
+        const pickEpisode = () => {
+            const h = location.hash.slice(1);
+            if (/^\d{3}$/.test(h)) {
+                const i = episodes.length - Number.parseInt(h, 10);
+                if (i >= 0 && i < episodes.length) {
+                    return show(episodes[i], true)
+                }
+                if (listFinal) {
+                    location.replace("#afleveringen");
+                    return
+                }
+            }
+            show(episodes[0], false);
+        };
+        window.jvEpisode = pickEpisode;
+
+        {
+            const osd = $("osdnum");
+            let buf = "", tGo = 0, tHide = 0;
+            const paint = () => {
+                osd.classList.remove("bad");
+                osd.textContent = (buf + "---").slice(0, 3);
+                osd.hidden = false
+            };
+            const hideLater = ms => {
+                clearTimeout(tHide);
+                tHide = setTimeout(() => {
+                    osd.hidden = true
+                }, ms)
+            };
+            const go = () => {
+                clearTimeout(tGo);
+                if (!buf) return;
+                const n = Number.parseInt(buf, 10);
+                buf = "";
+                osd.textContent = p3(n);
+                if (n === 404 || n === 500) {
+                    location.hash = n;
+                    hideLater(1200)
+                } else if (n >= 1 && n <= episodes.length) {
+                    location.hash = n === episodes.length ? "nieuw" : p3(n);
+                    hideLater(1200)
+                } else {
+                    osd.classList.add("bad");
+                    hideLater(1500)
+                }
+            };
+            addEventListener("keydown", e => {
+                if (e.ctrlKey || e.metaKey || e.altKey) return;
+                const el = document.activeElement;
+                if (el && (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.isContentEditable)) return;
+                if (/^\d$/.test(e.key)) {
+                    e.preventDefault();
+                    clearTimeout(tHide);
+                    if (buf.length >= 3) return;
+                    buf += e.key;
+                    paint();
+                    clearTimeout(tGo);
+                    tGo = setTimeout(go, buf.length >= 3 ? 350 : 2000);
+                } else if (e.key === "Backspace" && buf) {
+                    e.preventDefault();
+                    buf = buf.slice(0, -1);
+                    clearTimeout(tGo);
+                    if (buf) {
+                        paint();
+                        tGo = setTimeout(go, 2000)
+                    } else osd.hidden = true
+                } else if (e.key === "Escape" && buf) {
+                    buf = "";
+                    clearTimeout(tGo);
+                    osd.hidden = true
+                }
+            });
+        }
+
+        const loadEpisodes = async () => {
+            try {
+                const c = JSON.parse(localStorage.getItem("jvjdw-yt") || "null");
+                if (c && Date.now() - c.t < CACHE_MIN * 60000 && c.list.length) return c.list
+            } catch (e) {
+                console.error(e)
+            }
+            const r = await fetch(WORKER_URL);
+            if (!r.ok) throw new Error("worker " + r.status);
+            const list = await r.json();
+            try {
+                localStorage.setItem("jvjdw-yt", JSON.stringify({t: Date.now(), list}))
+            } catch (e) {
+                console.error(e)
+            }
+            return list;
+        };
+
+        setTicker($("nw-title").textContent.trim());
+        pickEpisode();
+        if (!WORKER_URL) {
+            listFinal = true;
+            pickEpisode()
+        }
 
 
-  // ===== afleveringnummer intikken (zoals een tv-zender) =====
-  {
-    const osd=$("osdnum"); let buf="", tGo=0, tHide=0;
-    const paint=()=>{osd.classList.remove("bad");osd.textContent=(buf+"---").slice(0,3);osd.hidden=false};
-    const hideLater=ms=>{clearTimeout(tHide);tHide=setTimeout(()=>{osd.hidden=true},ms)};
-    const go=()=>{
-      clearTimeout(tGo); if(!buf)return;
-      const n=parseInt(buf,10); buf="";
-      osd.textContent=p3(n);
-      if(n===404||n===500){location.hash=n;hideLater(1200)}
-      else if(n>=1&&n<=episodes.length){location.hash=n===episodes.length?"nieuw":p3(n);hideLater(1200)}
-      else{osd.classList.add("bad");hideLater(1500)}
-    };
-    addEventListener("keydown",e=>{
-      if(e.ctrlKey||e.metaKey||e.altKey)return;
-      const el=document.activeElement; if(el&&(el.tagName==="INPUT"||el.tagName==="TEXTAREA"||el.isContentEditable))return;
-      if(/^[0-9]$/.test(e.key)){
-        e.preventDefault(); clearTimeout(tHide);
-        if(buf.length>=3)return;
-        buf+=e.key; paint();
-        clearTimeout(tGo);
-        tGo=setTimeout(go,buf.length>=3?350:2000);
-      }else if(e.key==="Backspace"&&buf){e.preventDefault();buf=buf.slice(0,-1);clearTimeout(tGo);if(buf){paint();tGo=setTimeout(go,2000)}else osd.hidden=true}
-      else if(e.key==="Escape"&&buf){buf="";clearTimeout(tGo);osd.hidden=true}
-    });
-  }
-
-  const loadEpisodes=async()=>{
-    try{const c=JSON.parse(localStorage.getItem("jvjdw-yt")||"null");if(c&&Date.now()-c.t<CACHE_MIN*60000&&c.list.length)return c.list}catch(e){}
-    const r=await fetch(WORKER_URL);
-    if(!r.ok)throw new Error("worker "+r.status);
-    const list=await r.json();
-    try{localStorage.setItem("jvjdw-yt",JSON.stringify({t:Date.now(),list}))}catch(e){}
-    return list;
-  };
-
-  // start: fixed data and the uploads playlist; with a key the live data takes over
-  setTicker($("nw-title").textContent.trim());
-  pickEpisode();
-  if(!WORKER_URL){listFinal=true;pickEpisode()}
-  else loadEpisodes().then(list=>{if(Array.isArray(list)&&list.length)render(list);else{listFinal=true;pickEpisode()}}).catch(e=>{console.warn("Afleveringen:",e.message);listFinal=true;pickEpisode()});
+        const fitDots = () => {
+            for (const d of document.querySelectorAll(".idx .d")) {
+                const W = d.clientWidth;
+                if (!W) continue;
+                d.style.letterSpacing = "0";
+                d.textContent = ".".repeat(50);
+                const rg = document.createRange();
+                rg.selectNodeContents(d);
+                const cw = rg.getBoundingClientRect().width / 50, n = Math.max(1, Math.floor(W / cw));
+                const sp = n > 1 ? (W - n * cw) / (n - 1) : 0;
+                d.textContent = ".".repeat(n - 1);
+                d.style.letterSpacing = sp + "px";
+                const last = document.createElement("span");
+                last.textContent = ".";
+                last.style.letterSpacing = "0";
+                d.append(last);
+            }
+        };
+        addEventListener("resize", fitDots);
+        addEventListener("hashchange", () => {
+            route();
+            fitDots()
+        });
+        route();
+        fitDots();
 
 
-  // ===== puntjes: precies passend, aan beide kanten aansluitend =====
-  const fitDots=()=>{
-    for(const d of document.querySelectorAll(".idx .d")){
-      const W=d.clientWidth; if(!W)continue;
-      d.style.letterSpacing="0";d.textContent=".".repeat(50);
-      const rg=document.createRange();rg.selectNodeContents(d);
-      const cw=rg.getBoundingClientRect().width/50, n=Math.max(1,Math.floor(W/cw));
-      const sp=n>1?(W-n*cw)/(n-1):0;
-      d.textContent=".".repeat(n-1);d.style.letterSpacing=sp+"px";
-      const last=document.createElement("span");last.textContent=".";last.style.letterSpacing="0";d.append(last);
+        const fl = document.getElementById("flogo"), title = document.querySelector("#home .title"),
+            ltitle = document.getElementById("ltitle"), bpmEl = document.getElementById("bpm"),
+            bpmIn = document.getElementById("bpmval");
+        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        let beat = 800, step = 0, next = performance.now() + beat, taps = [];
+        const COLS = ["b", "w", "k", "r", "g", "y", "c"];
+        let col = "b";
+        const apply = () => {
+            if (step) {
+                let n;
+                do {
+                    n = COLS[Math.floor(Math.random() * COLS.length)]
+                } while (n === col);
+                col = n
+            }
+            title.dataset.c = col;
+            if ("rgyc".includes(col)) {
+                const o = ["r", "g", "y", "c"].filter(c => c !== col);
+                title.style.color = "var(--" + o[Math.floor(Math.random() * o.length)] + ")"
+            } else {
+                title.style.color = ""
+            }
+            title.classList.toggle("m", step % 2 === 0);
+            ltitle.dataset.c = title.dataset.c;
+            ltitle.style.color = title.style.color;
+            ltitle.classList.toggle("m", step % 2 === 0)
+        };
+        apply();
+        const loop = now => {
+            if (now >= next) {
+                const n = Math.floor((now - next) / beat) + 1;
+                step += n;
+                next += n * beat;
+                apply()
+            }
+            requestAnimationFrame(loop);
+        };
+        if (!reduce) requestAnimationFrame(loop);
+        const tap = () => {
+            const now = performance.now();
+            fl.classList.toggle("flip");
+            bpmEl.classList.add("hit");
+            setTimeout(() => bpmEl.classList.remove("hit"), 60);
+            taps.push(now);
+            if (taps.length >= 2) {
+                const last = now - taps[taps.length - 2];
+                const ivs = taps.slice(-5).map((t, i, a) => i ? t - a[i - 1] : 0).slice(1);
+                const avg = ivs.reduce((a, b) => a + b, 0) / ivs.length;
+                const sudden = Math.abs(last - avg) / avg > 0.2;
+                if (sudden) taps = taps.slice(-2);
+                const iv = sudden ? last : avg;
+                const bpm = Math.max(1, Math.min(5000, 60000 / iv));
+                beat = 60000 / bpm;
+                bpmIn.value = Math.round(bpm);
+            }
+            step++;
+            apply();
+            next = now + beat;
+        };
+        const applyTyped = () => {
+            const v = Number.parseInt(bpmIn.value.replace(/\D/g, ""), 10);
+            if (!v) {
+                bpmIn.value = Math.round(60000 / beat);
+                return
+            }
+            const bpm = Math.max(1, Math.min(5000, v));
+            beat = 60000 / bpm;
+            bpmIn.value = bpm;
+            taps = [];
+            step++;
+            apply();
+            next = performance.now() + beat;
+        };
+        bpmIn.addEventListener("input", () => {
+            bpmIn.value = bpmIn.value.replace(/\D/g, "").slice(0, 4)
+        });
+        bpmIn.addEventListener("keydown", e => {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                applyTyped();
+                bpmIn.blur()
+            }
+            if (e.key === "Escape") {
+                bpmIn.value = Math.round(60000 / beat);
+                bpmIn.blur()
+            }
+        });
+        bpmIn.addEventListener("change", applyTyped);
+        bpmIn.addEventListener("focus", () => bpmIn.select());
+        fl.addEventListener("pointerdown", e => {
+            e.preventDefault();
+            tap()
+        });
+        fl.addEventListener("keydown", e => {
+            if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                if (!e.repeat) tap()
+            }
+        });
+
+        if (document.fonts) {
+            await document.fonts.ready;
+            fitDots()
+        }
+
+        if (WORKER_URL) {
+            try {
+                const list = await loadEpisodes();
+                if (Array.isArray(list) && list.length) render(list); else {
+                    listFinal = true;
+                    pickEpisode()
+                }
+            } catch (e) {
+                console.warn("Afleveringen:", e.message);
+                listFinal = true;
+                pickEpisode()
+            }
+        }
     }
-  };
-  addEventListener("resize",fitDots);
-  document.fonts&&document.fonts.ready.then(fitDots);
-  addEventListener("hashchange",()=>{route();fitDots()});route();fitDots();
-
-
-  // the title runs on a beat clock: every beat it flips and jumps to a random colour (never the same twice).
-  // tapping the footer logo moves it one beat forward immediately and sets the tempo.
-  const fl=document.getElementById("flogo"), title=document.querySelector("#home .title"), ltitle=document.getElementById("ltitle"), bpmEl=document.getElementById("bpm"), bpmIn=document.getElementById("bpmval");
-  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let beat=800, step=0, next=performance.now()+beat, taps=[];
-  const COLS=["b","w","k","r","g","y","c"];
-  let col="b";
-  const apply=()=>{if(step){let n;do{n=COLS[Math.floor(Math.random()*COLS.length)]}while(n===col);col=n}title.dataset.c=col;
-    // on the four bright colours the letters get one of the other three bright colours
-    if("rgyc".includes(col)){const o=["r","g","y","c"].filter(c=>c!==col);title.style.color="var(--"+o[Math.floor(Math.random()*o.length)]+")"}else{title.style.color=""}
-    title.classList.toggle("m",step%2===0);
-    ltitle.dataset.c=title.dataset.c;ltitle.style.color=title.style.color;ltitle.classList.toggle("m",step%2===0)};
-  apply();
-  const loop=now=>{
-    if(now>=next){const n=Math.floor((now-next)/beat)+1;step+=n;next+=n*beat;apply()}
-    requestAnimationFrame(loop);
-  };
-  if(!reduce)requestAnimationFrame(loop);
-  const tap=()=>{
-    const now=performance.now();
-    fl.classList.toggle("flip");
-    bpmEl.classList.add("hit");setTimeout(()=>bpmEl.classList.remove("hit"),60);
-    taps.push(now);
-    if(taps.length>=2){
-      const last=now-taps[taps.length-2];
-      const ivs=taps.slice(-5).map((t,i,a)=>i?t-a[i-1]:0).slice(1);
-      const avg=ivs.reduce((a,b)=>a+b,0)/ivs.length;
-      // follow a tempo change at once; only smooth when you're holding steady
-      const iv=Math.abs(last-avg)/avg>0.2?(taps=taps.slice(-2),last):avg;
-      const bpm=Math.max(1,Math.min(5000,60000/iv));
-      beat=60000/bpm;bpmIn.value=Math.round(bpm);
-    }
-    step++;apply();next=now+beat;   // react on the tap itself, then keep going from here
-  };
-  // type a tempo: Enter (or leaving the field) applies it, Esc puts the old one back
-  const applyTyped=()=>{
-    const v=parseInt(bpmIn.value.replace(/\D/g,""),10);
-    if(!v){bpmIn.value=Math.round(60000/beat);return}
-    const bpm=Math.max(1,Math.min(5000,v));
-    beat=60000/bpm;bpmIn.value=bpm;taps=[];
-    step++;apply();next=performance.now()+beat;
-  };
-  bpmIn.addEventListener("input",()=>{bpmIn.value=bpmIn.value.replace(/\D/g,"").slice(0,4)});
-  bpmIn.addEventListener("keydown",e=>{
-    if(e.key==="Enter"){e.preventDefault();applyTyped();bpmIn.blur()}
-    if(e.key==="Escape"){bpmIn.value=Math.round(60000/beat);bpmIn.blur()}
-  });
-  bpmIn.addEventListener("change",applyTyped);
-  bpmIn.addEventListener("focus",()=>bpmIn.select());
-  fl.addEventListener("pointerdown",e=>{e.preventDefault();tap()});
-  fl.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();if(!e.repeat)tap()}});
-}
 </script>
 </body>
 </html>
