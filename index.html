@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Jongens van Jan de Witt</title>
-<script>if(location.protocol==="http:"&&/(^|\.)jvjdw\.nl$/.test(location.hostname))location.replace("https://jvjdw.nl"+location.pathname+location.search+location.hash)</script>
 <link rel="icon" href="favicon.ico?v=4" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4">
 <link rel="icon" type="image/png" sizes="512x512" href="favicon-512.png?v=4">
@@ -23,7 +22,7 @@
 <meta name="claude:search" content="Website voor de online-videoserie Jongens van Jan de Witt, vormgegeven als teletekst op het blauwe scherm van een oude videorecorder. Bezoekers bladeren met gekleurde toetsen naar de nieuwste aflevering in een ingebouwde speler, het overzicht van afleveringen en het YouTube-kanaal. Vette ronde Helvetica-titel die spiegelt en pixelachtige teletekstletters.">
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://www.google.com"><link rel="preconnect" href="https://i.ytimg.com"><link rel="preconnect" href="https://www.youtube.com">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=VT323&family=Tektur:wght@400;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--b:#0000aa;--k:#000;--w:#fff;--y:#ffff55;--c:#55ffff;--r:#ff5555;--g:#55ff55}
 *{box-sizing:border-box;min-width:0}
@@ -36,29 +35,12 @@ a{color:inherit;text-decoration:none}
 .inv{background:var(--w);color:var(--b);padding:0 .3ch}
 a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<div class="turn title" id="ltitle" aria-hidden="true"><h1 class="fat">Jongens<br>van<br>Jan de Witt</h1></div>
-<div class="tv">
-<div class="osdnum" id="osdnum" aria-live="polite" hidden></div>
 
-<style>
 .head{align-items:center;margin-bottom:clamp(10px,1.6vw,20px)}
 .head .l{display:flex;align-items:center;gap:1.2ch}
 .flogo.flip{transform:scaleX(-1)}
 #clock{color:var(--y)}
-</style>
-<header class="row head">
-  <div class="l">
-    <span>JVJDW.NL</span>
-  </div>
-  <span id="clock">&nbsp;</span>
-</header>
 
-<main style="flex:1;min-height:0;display:flex;flex-direction:column;position:relative">
-
-<style>
 .page[hidden]{display:none}
 /* telefoon liggend: de titel-animatie over het hele scherm (een website kan de stand niet vastzetten) */
 #ltitle{display:none}
@@ -94,18 +76,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .idx .t{flex:none}
 .idx .d{flex:1;min-width:0;overflow:hidden;white-space:nowrap;color:var(--c)}
 .idx .v{flex:none;color:var(--w)}
-</style>
-<section class="page" id="home">
-  <div class="title"><h1 class="fat">Jongens<br>van<br>Jan de Witt</h1></div>
-  <div class="tick" aria-hidden="true"><span id="ticker">&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;</span></div>
-  <ul class="idx">
-    <li><a href="#nieuw"><span class="t">NIEUW</span><span class="d"></span><span class="v" id="idx-new">NO SIGNATURE</span></a></li>
-    <li><a href="#afleveringen"><span class="t">AFLEVERINGEN</span><span class="d"></span><span class="v" id="idx-count">1</span></a></li>
-    <li><a href="https://www.youtube.com/@Jongens_van_Jan_de_Witt" target="_blank" rel="noopener"><span class="t">YOUTUBE</span><span class="d"></span><span class="v">&#8599;</span></a></li>
-  </ul>
-</section>
 
-<style>
 .h2{color:var(--y);margin:0 0 12px;font-size:1em;font-weight:400}
 .big{font-size:clamp(26px,min(5.2vw,8vh),76px);margin:0 0 min(18px,2vh);overflow-wrap:anywhere}
 .vid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:clamp(12px,3vw,40px);align-items:start}
@@ -124,7 +95,55 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .go{display:inline-block;margin-top:18px;background:var(--w);color:var(--b);padding:4px 1ch}
 .go:hover{background:var(--y);color:var(--k)}
 @media(max-width:760px){.vid{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start}.vbox{container-type:normal;height:auto}.screen{width:100%}}
+
+#geheim{padding:0;position:relative}
+#geheim iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#geheim .go{position:absolute;left:12px;z-index:1;margin-top:0}
+#geheim .go:first-of-type{top:12px}
+#geheim .assoc{position:absolute;left:12px;top:60px;z-index:1;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+#geheim .assoc .go{position:static}
+#geheim .assoc .tag{font-size:.65em;color:var(--w);text-shadow:1px 1px 0 var(--b)}
+
+footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
+.flogo{font-size:clamp(16px,min(3vw,4.2vh),40px);display:inline-block;cursor:pointer;user-select:none;text-align:center}
+.foot{align-items:end;margin-bottom:14px}
+.foot small{font-size:.8em;color:var(--c)}
+.bpmbox{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+#bpm{display:none}
+#bpm.hit,#bpm.hit input{background:var(--y);color:var(--k)}
+#bpmval{font:inherit;color:inherit;background:none;border:0;border-bottom:2px dotted var(--y);width:4.2ch;text-align:right;padding:0;min-height:36px}
+#bpmval:focus{outline:none;background:var(--w);color:var(--b);border-bottom-color:var(--w)}
+.fast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.fast a{display:flex;align-items:center;justify-content:center;min-height:clamp(32px,6vh,44px);color:var(--k);text-align:center;padding:2px 6px}
+.fast a:nth-child(1){background:var(--r)}.fast a:nth-child(2){background:var(--g)}.fast a:nth-child(3){background:var(--y)}.fast a:nth-child(4){background:var(--c)}
+.fast a:hover{outline:2px solid var(--w);outline-offset:-4px}
+@media(max-width:560px){.fast{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
+</head>
+<body>
+<div class="turn title" id="ltitle" aria-hidden="true"><h1 class="fat">Jongens<br>van<br>Jan de Witt</h1></div>
+<div class="tv">
+<div class="osdnum" id="osdnum" aria-live="polite" hidden></div>
+
+<header class="row head">
+  <div class="l">
+    <span>JVJDW.NL</span>
+  </div>
+  <span id="clock">&nbsp;</span>
+</header>
+
+<main style="flex:1;min-height:0;display:flex;flex-direction:column;position:relative">
+
+<section class="page" id="home">
+  <div class="title"><h1 class="fat">Jongens<br>van<br>Jan de Witt</h1></div>
+  <div class="tick" aria-hidden="true"><span id="ticker">&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;</span></div>
+  <ul class="idx">
+    <li><a href="#nieuw"><span class="t">NIEUW</span><span class="d"></span><span class="v" id="idx-new">NO SIGNATURE</span></a></li>
+    <li><a href="#afleveringen"><span class="t">AFLEVERINGEN</span><span class="d"></span><span class="v" id="idx-count">1</span></a></li>
+    <li><a href="https://www.youtube.com/@Jongens_van_Jan_de_Witt" target="_blank" rel="noopener"><span class="t">YOUTUBE</span><span class="d"></span><span class="v">&#8599;</span></a></li>
+  </ul>
+</section>
+
 <section class="page" id="nieuw" hidden>
   <p class="h2" id="nw-label">NIEUW &middot; 001</p>
   <div class="vid">
@@ -145,6 +164,15 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   </div>
 </section>
 
+<section class="page" id="geheim" hidden>
+  <iframe src="https://www.abesoftware.nl/" title="Abe Software" allowfullscreen></iframe>
+  <a class="go" href="#home">&#9664; TERUG NAAR INDEX</a>
+  <div class="assoc">
+    <a class="go" href="https://www.abesoftware.nl/" target="_blank" rel="noopener">ABE SOFTWARE &#8599;</a>
+    <span class="tag">JVJDW ASSOCIATE</span>
+  </div>
+</section>
+
 <section class="page" id="afleveringen" hidden>
   <p class="h2">AFLEVERINGEN</p>
   <h2 class="fat big">Afleveringen</h2>
@@ -158,26 +186,10 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 
 </main>
 
-<style>
-footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
-.flogo{font-size:clamp(16px,min(3vw,4.2vh),40px);display:inline-block;cursor:pointer;user-select:none;text-align:center}
-.foot{align-items:end;margin-bottom:14px}
-.foot small{font-size:.8em;color:var(--c)}
-.bpmbox{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
-#bpm{display:none}
-#bpm.hit,#bpm.hit input{background:var(--y);color:var(--k)}
-#bpmval{font:inherit;color:inherit;background:none;border:0;border-bottom:2px dotted var(--y);width:4.2ch;text-align:right;padding:0;min-height:36px}
-#bpmval:focus{outline:none;background:var(--w);color:var(--b);border-bottom-color:var(--w)}
-.fast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.fast a{display:flex;align-items:center;justify-content:center;min-height:clamp(32px,6vh,44px);color:var(--k);text-align:center;padding:2px 6px}
-.fast a:nth-child(1){background:var(--r)}.fast a:nth-child(2){background:var(--g)}.fast a:nth-child(3){background:var(--y)}.fast a:nth-child(4){background:var(--c)}
-.fast a:hover{outline:2px solid var(--w);outline-offset:-4px}
-@media(max-width:560px){.fast{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
 <footer>
   <div class="row foot">
     <div class="fat flogo" id="flogo" role="button" tabindex="0" aria-label="Tik het tempo van de titel" title="Tik het tempo">Jongens<br>van<br>Jan de Witt</div>
-    <div class="bpmbox"><label class="bpmin" id="bpm"><input id="bpmval" type="text" inputmode="numeric" value="75" maxlength="4" aria-label="Tempo in BPM (1 tot 5000)"> BPM</label><small>&copy; 2026 JONGENS VAN JAN DE WITT</small></div>
+    <div class="bpmbox"><label class="bpmin" id="bpm"><input id="bpmval" type="text" inputmode="numeric" value="75" maxlength="4" aria-label="Tempo in BPM (1 tot 5000)"> BPM</label><small id="copy">&copy; 2026 JONGENS VAN JAN DE WITT</small></div>
   </div>
   <nav class="fast" aria-label="Snelkeuze">
     <a href="#home">INDEX</a>
@@ -196,11 +208,13 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
   const clock=document.getElementById("clock");
   const tick=()=>{const d=new Date();clock.textContent=`${dag[d.getDay()]} ${p2(d.getDate())} ${mnd[d.getMonth()]} ${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())}`};
   tick();setInterval(tick,1000);
+  document.getElementById("copy").textContent="\u00a9 "+new Date().getFullYear()+" JONGENS VAN JAN DE WITT";
 
   const route=()=>{
     const id=location.hash.slice(1);
-    const ep=/^\d{3}$/.test(id);
-    const pg=ep?pages.find(p=>p.id==="nieuw"):(pages.find(p=>p.id===id)||pages[0]);
+    const secret=id==="404"||id==="500";
+    const ep=!secret&&/^\d{3}$/.test(id);
+    const pg=ep?pages.find(p=>p.id==="nieuw"):(pages.find(p=>p.id===(secret?"geheim":id))||pages[0]);
     pages.forEach(p=>p.hidden=p!==pg);
     // leaving "Nieuw" pauses the mini-player
     if(pg.id!=="nieuw"){const yt=document.getElementById("yt");if(yt&&yt.contentWindow)try{yt.contentWindow.postMessage(JSON.stringify({event:"command",func:"pauseVideo",args:[]}),"https://www.youtube-nocookie.com")}catch(e){}}
@@ -284,7 +298,8 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
       clearTimeout(tGo); if(!buf)return;
       const n=parseInt(buf,10); buf="";
       osd.textContent=p3(n);
-      if(n>=1&&n<=episodes.length){location.hash=n===episodes.length?"nieuw":p3(n);hideLater(1200)}
+      if(n===404||n===500){location.hash=n;hideLater(1200)}
+      else if(n>=1&&n<=episodes.length){location.hash=n===episodes.length?"nieuw":p3(n);hideLater(1200)}
       else{osd.classList.add("bad");hideLater(1500)}
     };
     addEventListener("keydown",e=>{
