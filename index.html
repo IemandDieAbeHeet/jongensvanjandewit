@@ -113,7 +113,9 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .screen{position:relative;display:block;aspect-ratio:16/9;width:min(100cqw,100cqh * 16 / 9);border:2px solid var(--w);background:var(--k);overflow:hidden}
 .screen iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .screen{container-type:inline-size}
-.screen .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:var(--b);color:var(--w);pointer-events:none}
+.screen .ph{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:var(--k);color:var(--w);pointer-events:none}
+.screen .ph canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.screen .ph .fat{position:relative}
 .screen .ph .fat{font-size:9cqw;line-height:1}
 .screen .ph[hidden]{display:none}
 .screen .fallback{position:absolute;inset:0;display:block}
@@ -139,7 +141,7 @@ a:focus-visible,button:focus-visible,[tabindex]:focus-visible{outline:3px solid 
         <span class="osd">PLAY &#9654;</span>
         <span class="ctr"></span>
       </a>
-      <div class="ph" id="ytph" aria-hidden="true"><span class="fat">Jongens<br>van<br>Jan de Witt</span></div>
+      <div class="ph" id="ytph" aria-hidden="true"><canvas id="noise" width="192" height="108"></canvas><span class="fat">Jongens<br>van<br>Jan de Witt</span></div>
     </div></div>
     <div>
       <h2 class="fat big" id="nw-title"></h2>
@@ -228,7 +230,20 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
   // speler laadt meteen op de achtergrond (Nieuw staat onzichtbaar op ware grootte)
   let pendingSrc="";
   const ph=$("ytph");
-  const applyEmbed=()=>{if(pendingSrc&&!embedBlocked&&yt.src!==pendingSrc){ph.hidden=false;yt.src=pendingSrc}};
+  // tv-ruis achter het logo zolang de speler laadt
+  const nz=$("noise"), nctx=nz.getContext("2d"), nimg=nctx.createImageData(nz.width,nz.height), nbuf=new Uint32Array(nimg.data.buffer);
+  let nOn=false, nLast=0;
+  const nFrame=t=>{
+    if(ph.hidden){nOn=false;return}
+    if(t-nLast>40){nLast=t;   // ±25 beelden per seconde, zoals een oude tv
+      for(let i=0;i<nbuf.length;i++){const v=(Math.random()*150)|0;nbuf[i]=0xff000000|v<<16|v<<8|v}
+      nctx.putImageData(nimg,0,0)}
+    if(!matchMedia("(prefers-reduced-motion: reduce)").matches)requestAnimationFrame(nFrame);else nOn=false;
+  };
+  const startNoise=()=>{if(!nOn){nOn=true;nLast=0;requestAnimationFrame(nFrame)}};
+  const showPh=()=>{ph.hidden=false;startNoise()};
+  const applyEmbed=()=>{if(pendingSrc&&!embedBlocked&&yt.src!==pendingSrc){showPh();yt.src=pendingSrc}};
+  startNoise();
   yt.addEventListener("load",()=>{if(yt.getAttribute("src"))ph.hidden=true});   // logo weg zodra de speler er is
   window.jvApplyEmbed=applyEmbed;
   const embed=src=>{pendingSrc=src;applyEmbed()};
