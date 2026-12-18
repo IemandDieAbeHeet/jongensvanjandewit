@@ -245,7 +245,7 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
 
   // everything that depends on the list of episodes
   const render=list=>{
-    episodes=list;listFinal=true;
+    episodes=list;listFinal=true;ready=true;
     const latest=list[0];
     $("idx-new").textContent=latest.title.toUpperCase();
     $("idx-count").textContent=list.length;
@@ -267,7 +267,9 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
   // clicking an episode plays it on "Nieuw"
   // #001, #002 … tonen die aflevering; #nieuw toont de nieuwste
   let listFinal=false;
+  let ready=false;   // pas iets tonen als de lijst er is (of de reserve gekozen is)
   const pickEpisode=()=>{
+    if(!ready)return;
     const h=location.hash.slice(1);
     if(/^\d{3}$/.test(h)){const i=episodes.length-parseInt(h,10);if(i>=0&&i<episodes.length)return show(episodes[i],true);if(listFinal){location.replace("#afleveringen");return}}
     show(episodes[0],false);
@@ -312,9 +314,15 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
 
   // start: fixed data and the uploads playlist; with a key the live data takes over
   setTicker($("nw-title").textContent.trim());
-  pickEpisode();
-  if(!WORKER_URL){listFinal=true;pickEpisode()}
-  else loadEpisodes().then(list=>{if(Array.isArray(list)&&list.length)render(list);else{listFinal=true;pickEpisode()}}).catch(e=>{console.warn("Afleveringen:",e.message);listFinal=true;pickEpisode()});
+  // meteen beginnen met de laatst bekende lijst (ook als die oud is), zodat er niet eerst de reserve-aflevering verschijnt
+  let shown=false;
+  const fallback=()=>{if(!shown){shown=true;listFinal=true;ready=true;pickEpisode()}};
+  try{const c=JSON.parse(localStorage.getItem("jvjdw-yt")||"null");if(c&&Array.isArray(c.list)&&c.list.length){render(c.list);shown=true}}catch(e){}
+  if(!WORKER_URL)fallback();
+  else{
+    if(!shown)setTimeout(fallback,2500);   // Cloudflare te traag of onbereikbaar: dan toch de reserve tonen
+    loadEpisodes().then(list=>{if(Array.isArray(list)&&list.length){render(list);shown=true}else fallback()}).catch(e=>{console.warn("Afleveringen:",e.message);fallback()});
+  }
 
 
   // ===== puntjes: precies passend, aan beide kanten aansluitend =====
