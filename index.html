@@ -348,6 +348,30 @@
             border: 0
         }
 
+        .screen {
+            container-type: inline-size
+        }
+
+        .screen .ph {
+            position: absolute;
+            inset: 0;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            background: var(--b);
+            color: var(--w);
+            pointer-events: none
+        }
+
+        .screen .ph .fat {
+            font-size: 9cqw;
+            line-height: 1
+        }
+
+        .screen .ph[hidden] {
+            display: none
+        }
+
         .screen .fallback {
             position: absolute;
             inset: 0;
@@ -608,13 +632,13 @@
 
         <section class="page" id="home">
             <div class="title"><h1 class="fat">Jongens<br>van<br>Jan de Witt</h1></div>
-            <div class="tick" aria-hidden="true"><span id="ticker">&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;&nbsp;NIEUW OP JVJDW: NO SIGNATURE &#9632;</span>
+            <div class="tick" aria-hidden="true"><span id="ticker">&nbsp;JONGENS VAN JAN DE WITT &#9632;&nbsp;JONGENS VAN JAN DE WITT &#9632;&nbsp;JONGENS VAN JAN DE WITT &#9632;&nbsp;JONGENS VAN JAN DE WITT &#9632;&nbsp;JONGENS VAN JAN DE WITT &#9632;&nbsp;JONGENS VAN JAN DE WITT &#9632;</span>
             </div>
             <ul class="idx">
-                <li><a href="#nieuw"><span class="t">NIEUW</span><span class="d"></span><span class="v" id="idx-new">NO SIGNATURE</span></a>
+                <li><a href="#nieuw"><span class="t">NIEUW</span><span class="d"></span><span class="v" id="idx-new"></span></a>
                 </li>
                 <li><a href="#afleveringen"><span class="t">AFLEVERINGEN</span><span class="d"></span><span class="v"
-                                                                                                            id="idx-count">1</span></a>
+                                                                                                            id="idx-count"></span></a>
                 </li>
                 <li><a href="https://www.youtube.com/@Jongens_van_Jan_de_Witt" target="_blank" rel="noopener"><span
                         class="t">YOUTUBE</span><span class="d"></span><span class="v">&#8599;</span></a></li>
@@ -629,23 +653,25 @@
                         <iframe id="yt" title="Nieuwste aflevering van Jongens van Jan de Witt"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                                 allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-                        <a class="fallback" id="ytfallback" href="https://www.youtube.com/watch?v=1JYleUW3CyQ"
-                           target="_blank" rel="noopener" aria-label="Bekijk NO SIGNATURE op YouTube" hidden>
-                            <img src="no-signature.jpg"
-                                 alt="Drummer met capuchon achter een Sonor-drumstel in een houten studio">
-                            <span class="osd">PLAY &#9654;</span><span class="ctr">SP 0:04:30</span>
+                        <a class="fallback" id="ytfallback" href="https://www.youtube.com/@Jongens_van_Jan_de_Witt"
+                           target="_blank" rel="noopener" aria-label="Bekijk op YouTube" hidden>
+                            <img alt="">
+                            <span class="osd">PLAY &#9654;</span>
+                            <span class="ctr"></span>
                         </a>
+                        <div class="ph" id="ytph" aria-hidden="true"><span class="fat">Jongens<br>van<br>Jan de Witt</span>
+                        </div>
                     </div>
                 </div>
                 <div>
-                    <h2 class="fat big" id="nw-title">NO SIGNATURE</h2>
+                    <h2 class="fat big" id="nw-title"></h2>
                     <dl class="meta">
                         <div>
                             <dt>LENGTE</dt>
-                            <dd id="nw-len">4:30</dd>
+                            <dd id="nw-len">--:--</dd>
                         </div>
                     </dl>
-                    <a class="go" id="nw-link" href="https://www.youtube.com/watch?v=1JYleUW3CyQ" target="_blank"
+                    <a class="go" id="nw-link" href="https://www.youtube.com/@Jongens_van_Jan_de_Witt" target="_blank"
                        rel="noopener">&#9654; KIJK OP YOUTUBE</a>
                 </div>
             </div>
@@ -664,11 +690,6 @@
             <p class="h2">AFLEVERINGEN</p>
             <h2 class="fat big">Afleveringen</h2>
             <ul class="idx" id="eplist">
-                <li><a href="#afleveringen" aria-disabled="true" tabindex="-1"
-                       style="opacity:.55;pointer-events:none"><span class="n">002</span><span class="t">BINNENKORT BESCHIKBAAR</span><span
-                        class="d"></span><span class="v">--:--</span></a></li>
-                <li><a href="#nieuw"><span class="n">001</span><span class="t">NO SIGNATURE</span><span
-                        class="d"></span><span class="v">4:30</span></a></li>
             </ul>
             <a class="go" href="https://www.youtube.com/@Jongens_van_Jan_de_Witt" target="_blank" rel="noopener">ALLES
                 OP YOUTUBE &#8599;</a>
@@ -739,7 +760,7 @@
 
         const $ = id => document.getElementById(id);
         const yt = $("yt"), fb = $("ytfallback");
-        let embedBlocked = false, episodes = [{id: "1JYleUW3CyQ", title: "NO SIGNATURE", sec: 270}];
+        let embedBlocked = false, episodes = [];
         const p3 = n => String(n).padStart(3, "0");
         document.addEventListener("securitypolicyviolation", e => {
             if (/youtube/.test(e.blockedURI || "") && !embedBlocked) {
@@ -750,9 +771,16 @@
             }
         });
         let pendingSrc = "";
+        const ph = $("ytph");
         const applyEmbed = () => {
-            if (pendingSrc && !embedBlocked && yt.src !== pendingSrc) yt.src = pendingSrc
+            if (pendingSrc && !embedBlocked && yt.src !== pendingSrc) {
+                ph.hidden = false;
+                yt.src = pendingSrc
+            }
         };
+        yt.addEventListener("load", () => {
+            if (yt.getAttribute("src")) ph.hidden = true
+        });
         window.jvApplyEmbed = applyEmbed;
         const embed = src => {
             pendingSrc = src;
@@ -787,10 +815,11 @@
         const render = list => {
             episodes = list;
             listFinal = true;
+            ready = true;
             const latest = list[0];
-            $("idx-new").textContent = latest.title.toUpperCase();
+            $("idx-new").textContent = latest ? latest.title.toUpperCase() : "BINNENKORT";
             $("idx-count").textContent = list.length;
-            setTicker(latest.title);
+            if (latest) setTicker(latest.title);
             const ul = $("eplist");
             ul.textContent = "";
             const row = (n, t, v, href, id, dim) => {
@@ -817,7 +846,9 @@
             fitDots();
         };
         let listFinal = false;
+        let ready = false;
         const pickEpisode = () => {
+            if (!ready) return;
             const h = location.hash.slice(1);
             if (/^\d{3}$/.test(h)) {
                 const i = episodes.length - Number.parseInt(h, 10);
@@ -829,7 +860,9 @@
                     return
                 }
             }
-            show(episodes[0], false);
+            if (episodes.length) return show(episodes[0], false);
+            $("nw-label").textContent = "NIEUW";
+            $("nw-title").textContent = "BINNENKORT";
         };
         window.jvEpisode = pickEpisode;
 
@@ -910,12 +943,6 @@
             return list;
         };
 
-        setTicker($("nw-title").textContent.trim());
-        pickEpisode();
-        if (!WORKER_URL) {
-            listFinal = true;
-            pickEpisode()
-        }
 
 
         const fitDots = () => {
@@ -1050,17 +1077,33 @@
             fitDots()
         }
 
-        if (WORKER_URL) {
+        let shown = false;
+        const fallback = () => {
+            if (!shown) {
+                shown = true;
+                render([])
+            }
+        };
+        try {
+            const c = JSON.parse(localStorage.getItem("jvjdw-yt") || "null");
+            if (c && Array.isArray(c.list) && c.list.length) {
+                render(c.list);
+                shown = true
+            }
+        } catch (e) {
+            console.error(e)
+        }
+        if (!WORKER_URL) fallback(); else {
+            if (!shown) setTimeout(fallback, 6000);
             try {
                 const list = await loadEpisodes();
-                if (Array.isArray(list) && list.length) render(list); else {
-                    listFinal = true;
-                    pickEpisode()
-                }
+                if (Array.isArray(list) && list.length) {
+                    render(list);
+                    shown = true
+                } else fallback()
             } catch (e) {
                 console.warn("Afleveringen:", e.message);
-                listFinal = true;
-                pickEpisode()
+                fallback()
             }
         }
     }
