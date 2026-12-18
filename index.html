@@ -210,10 +210,9 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
   };
   // ===== YouTube koppeling =====
   // Plak hier je YouTube Data API-sleutel (beperkt tot jouw domein). Leeg = de site gebruikt de vaste gegevens hieronder.
-  const API_KEY = "AIzaSyDREzmMQYBT4WjROzZ-AF0HO1mCRgfxEjY";
-  const UPLOADS = "UUP6JDHFLiZKjyvBtHts-pIw";   // alle uploads van @Jongens_van_Jan_de_Witt
-  const SHORTS_MAX = 60;                        // video's van 60 seconden of korter tellen als Shorts en worden overgeslagen
-  const CACHE_MIN = 30;                         // zo lang (minuten) onthoudt een bezoeker de lijst, scheelt laadtijd en quotum
+  // de afleveringen komen van de Cloudflare Worker; de API-sleutel staat daar veilig en nooit in deze code
+  const WORKER_URL = "";   // bijv. "https://jvjdw-yt.<naam>.workers.dev"
+  const CACHE_MIN = 30;    // zo lang (minuten) onthoudt een bezoeker de lijst
 
   const $=id=>document.getElementById(id);
   const yt=$("yt"), fb=$("ytfallback");
@@ -228,7 +227,6 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
   window.jvApplyEmbed=applyEmbed;
   const embed=src=>{pendingSrc=src;applyEmbed()};
   const fmt=sec=>{const h=Math.floor(sec/3600),m=Math.floor(sec%3600/60),s=sec%60;return (h?h+":"+p2(m):m)+":"+p2(s)};
-  const isoSec=d=>{const m=/PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec(d||"")||[];return (+m[1]||0)*3600+(+m[2]||0)*60+(+m[3]||0)};
   const setTicker=t=>{$("ticker").textContent=Array(6).fill("\u00a0NIEUW OP JVJDW: "+t.toUpperCase()+" \u25a0").join("")};
 
   // show one video on "Nieuw": title, length, links, player
@@ -268,7 +266,7 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
   };
   // clicking an episode plays it on "Nieuw"
   // #001, #002 … tonen die aflevering; #nieuw toont de nieuwste
-  let listFinal=!API_KEY;
+  let listFinal=false;
   const pickEpisode=()=>{
     const h=location.hash.slice(1);
     if(/^\d{3}$/.test(h)){const i=episodes.length-parseInt(h,10);if(i>=0&&i<episodes.length)return show(episodes[i],true);if(listFinal){location.replace("#afleveringen");return}}
@@ -303,31 +301,11 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
     });
   }
 
-  const api=async(path,params)=>{
-    const u=new URL("https://www.googleapis.com/youtube/v3/"+path);
-    for(const [k,v] of Object.entries({...params,key:API_KEY}))u.searchParams.set(k,v);
-    const r=await fetch(u.href);
-    if(!r.ok)throw new Error("YouTube API "+r.status);
-    return r.json();
-  };
   const loadEpisodes=async()=>{
     try{const c=JSON.parse(localStorage.getItem("jvjdw-yt")||"null");if(c&&Date.now()-c.t<CACHE_MIN*60000&&c.list.length)return c.list}catch(e){}
-    let ids=[],page="";
-    do{
-      const d=await api("playlistItems",{part:"contentDetails",playlistId:UPLOADS,maxResults:50,...(page?{pageToken:page}:{})});
-      ids.push(...d.items.map(i=>i.contentDetails.videoId));page=d.nextPageToken||"";
-    }while(page&&ids.length<500);
-    let list=[];
-    for(let i=0;i<ids.length;i+=50){
-      const d=await api("videos",{part:"snippet,contentDetails,status",id:ids.slice(i,i+50).join(",")});
-      for(const v of d.items){
-        if(v.status.privacyStatus!=="public")continue;
-        const sec=isoSec(v.contentDetails.duration);
-        if(sec<=SHORTS_MAX)continue;
-        list.push({id:v.id,title:v.snippet.title,sec,at:v.snippet.publishedAt});
-      }
-    }
-    list.sort((a,b)=>b.at.localeCompare(a.at));
+    const r=await fetch(WORKER_URL);
+    if(!r.ok)throw new Error("worker "+r.status);
+    const list=await r.json();
     try{localStorage.setItem("jvjdw-yt",JSON.stringify({t:Date.now(),list}))}catch(e){}
     return list;
   };
@@ -335,7 +313,8 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
   // start: fixed data and the uploads playlist; with a key the live data takes over
   setTicker($("nw-title").textContent.trim());
   pickEpisode();
-  if(API_KEY)loadEpisodes().then(list=>{if(list.length)render(list)}).catch(e=>console.warn("YouTube koppeling:",e.message));
+  if(!WORKER_URL){listFinal=true;pickEpisode()}
+  else loadEpisodes().then(list=>{if(Array.isArray(list)&&list.length)render(list);else{listFinal=true;pickEpisode()}}).catch(e=>{console.warn("Afleveringen:",e.message);listFinal=true;pickEpisode()});
 
 
   // ===== puntjes: precies passend, aan beide kanten aansluitend =====
