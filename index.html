@@ -236,7 +236,7 @@ footer{flex:none;margin-top:clamp(8px,min(3vw,2.4vh),32px)}
   const nFrame=t=>{
     if(ph.hidden){nOn=false;return}
     if(t-nLast>40){nLast=t;   // ±25 beelden per seconde, zoals een oude tv
-      for(let i=0;i<nbuf.length;i++){const v=(Math.random()*150)|0;nbuf[i]=0xff000000|v<<16|v<<8|v}
+      for(let i=0;i<nbuf.length;i++){const v=(Math.random()*256)|0;nbuf[i]=0xff000000|v<<16|v<<8|v}
       nctx.putImageData(nimg,0,0)}
     if(!matchMedia("(prefers-reduced-motion: reduce)").matches)requestAnimationFrame(nFrame);else nOn=false;
   };
